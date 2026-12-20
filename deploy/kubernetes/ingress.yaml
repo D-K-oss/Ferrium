@@ -1,0 +1,31 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ferrium-blueprint
+  namespace: ferrium-blueprint
+  labels:
+    app.kubernetes.io/name: ferrium-blueprint
+    app.kubernetes.io/component: portal
+    app.kubernetes.io/part-of: ferrium-blueprint
+  annotations:
+    # Ingress nginx: forza HTTPS; il certificato TLS è nel secret del namespace.
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "1m"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - blueprint.ferrium.example
+      secretName: ferrium-blueprint-tls
+  rules:
+    - host: blueprint.ferrium.example
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ferrium-blueprint
+                port:
+                  name: http

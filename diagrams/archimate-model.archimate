@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:archimate="http://www.archimatetool.com/archimate" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Ferrium Composable Logistics Platform — Target Architecture 2028" id="model-ferrium-target-2028" version="5.0.0">
+  <archimate:folder name="Motivation" id="folder-motivation" type="motivation">
+    <archimate:element id="mot-outcome-2028" xsi:type="archimate:Outcome" name="Outcome 2028 — run applicativo −39% (€19,82M/anno), Tier 0 ≥99,95%, time-to-data &lt;15 min">
+      <archimate:documentation>Outcome economico e operativo del programma 2027–2028.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="mot-goal-composable" xsi:type="archimate:Goal" name="Piattaforma composable API-first, EU-sovereign e governata">
+      <archimate:documentation>Obiettivo architetturale al 2028.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="mot-principle-api" xsi:type="archimate:Principle" name="API-first e contratti versionati; nessun accesso diretto ai DB tra domini">
+      <archimate:documentation>Principio architetturale; guardrail API-001/API-002/SEC-001.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="mot-driver-cost" xsi:type="archimate:Driver" name="Ridurre il run applicativo del 39% e il debito tecnico del monolite">
+      <archimate:documentation>Driver economico e tecnologico del programma.</archimate:documentation>
+    </archimate:element>
+  </archimate:folder>
+  <archimate:folder name="Strategy" id="folder-strategy" type="strategy">
+    <archimate:element id="vs-order-to-cash" xsi:type="archimate:ValueStream" name="Order-to-Cash end-to-end">
+      <archimate:documentation>Value stream principale: ordine → dispatch → consegna → POD → fatturazione → incasso.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c01" xsi:type="archimate:Capability" name="C01 Order Capture &amp; Customer Onboarding">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c02" xsi:type="archimate:Capability" name="C02 Dispatch Planning &amp; Route Optimization">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c03" xsi:type="archimate:Capability" name="C03 Linehaul, Fleet &amp; Driver Operations">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c04" xsi:type="archimate:Capability" name="C04 Warehouse &amp; Cross-Dock Execution">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c05" xsi:type="archimate:Capability" name="C05 Last-Mile Delivery &amp; Proof of Delivery">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c06" xsi:type="archimate:Capability" name="C06 Track &amp; Trace &amp; Visibility">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c07" xsi:type="archimate:Capability" name="C07 Telematics &amp; Cold-Chain Monitoring">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c08" xsi:type="archimate:Capability" name="C08 Returns &amp; Exception Management">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c09" xsi:type="archimate:Capability" name="C09 Pricing, Quoting &amp; Contract Management">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c10" xsi:type="archimate:Capability" name="C10 Customer &amp; Partner Self-Service">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c11" xsi:type="archimate:Capability" name="C11 Sales &amp; Partner Network Management">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c12" xsi:type="archimate:Capability" name="C12 Billing, Settlement &amp; Revenue Assurance">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c13" xsi:type="archimate:Capability" name="C13 Finance &amp; Controlling">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c14" xsi:type="archimate:Capability" name="C14 Procurement &amp; Vendor Management">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c15" xsi:type="archimate:Capability" name="C15 Workforce, Safety &amp; Compliance">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c16" xsi:type="archimate:Capability" name="C16 Enterprise Risk, Cyber &amp; Compliance">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c17" xsi:type="archimate:Capability" name="C17 Data, Analytics &amp; Forecasting">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c18" xsi:type="archimate:Capability" name="C18 Integration &amp; API Management">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c19" xsi:type="archimate:Capability" name="C19 IT Operations &amp; Observability">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="cap-c20" xsi:type="archimate:Capability" name="C20 AI Decision Support &amp; Automation">
+      <archimate:documentation>Capacità di business dalla Business Capability Map (docs/01).</archimate:documentation>
+    </archimate:element>
+  </archimate:folder>
+  <archimate:folder name="Business" id="folder-business" type="business">
+    <archimate:element id="biz-actor-customer" xsi:type="archimate:BusinessActor" name="Cliente B2B" />
+    <archimate:element id="biz-actor-driver" xsi:type="archimate:BusinessActor" name="Driver ultimo miglio" />
+    <archimate:element id="biz-actor-partner" xsi:type="archimate:BusinessActor" name="Vettore partner" />
+    <archimate:element id="biz-actor-ops" xsi:type="archimate:BusinessActor" name="Operations &amp; CS" />
+    <archimate:element id="biz-actor-finance" xsi:type="archimate:BusinessActor" name="Finance &amp; Controlling" />
+    <archimate:element id="biz-role-ops" xsi:type="archimate:BusinessRole" name="Operations Planner" />
+    <archimate:element id="biz-role-cs" xsi:type="archimate:BusinessRole" name="Customer Service Specialist" />
+    <archimate:element id="biz-role-finance" xsi:type="archimate:BusinessRole" name="Finance Controller" />
+    <archimate:element id="biz-proc-order" xsi:type="archimate:BusinessProcess" name="Order-to-Cash">
+      <archimate:documentation>Acquisizione ordini, validazione, quotazioni, conferme e variazioni.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="biz-proc-plan" xsi:type="archimate:BusinessProcess" name="Plan-to-Deliver">
+      <archimate:documentation>Pianificazione dispatch, capacità, routing e linehaul.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="biz-proc-delivery" xsi:type="archimate:BusinessProcess" name="Delivery &amp; POD">
+      <archimate:documentation>Consegna ultimo miglio, tentativi, POD, resi ed eccezioni.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="biz-proc-billing" xsi:type="archimate:BusinessProcess" name="Billing &amp; Settlement">
+      <archimate:documentation>Fatturazione, SDI, settlement vettori, riconciliazione e revenue assurance.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="biz-svc-order" xsi:type="archimate:BusinessService" name="Order-to-Cash Service" />
+    <archimate:element id="biz-svc-plan" xsi:type="archimate:BusinessService" name="Plan-to-Deliver Service" />
+    <archimate:element id="biz-svc-delivery" xsi:type="archimate:BusinessService" name="Delivery &amp; POD Service" />
+    <archimate:element id="biz-svc-billing" xsi:type="archimate:BusinessService" name="Billing &amp; Settlement Service" />
+  </archimate:folder>
+  <archimate:folder name="Application" id="folder-application" type="application">
+    <archimate:element id="app-portal" xsi:type="archimate:ApplicationComponent" name="Customer &amp; Partner Portal">
+      <archimate:documentation>Next.js su AKS; self-service ordini, tracking e documenti per clienti e partner.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-driverapp" xsi:type="archimate:ApplicationComponent" name="Driver App">
+      <archimate:documentation>React Native offline-first; consegne, POD e anomalie.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-console" xsi:type="archimate:ApplicationComponent" name="Operations Console">
+      <archimate:documentation>React + BFF; dispatch assistito, eccezioni e customer service.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-edi" xsi:type="archimate:ApplicationComponent" name="Managed EDI / B2B API">
+      <archimate:documentation>AS2, EDIFACT e API partner con mTLS; sostituisce EDI Gateway (A28).</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-s1" xsi:type="archimate:ApplicationService" name="S1 Customer &amp; Partner">
+      <archimate:documentation>Anagrafica clienti/partner, onboarding, consensi, master data.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-s2" xsi:type="archimate:ApplicationService" name="S2 Order &amp; Returns">
+      <archimate:documentation>Ordini, validazione, quotazioni, resi ed eccezioni. Tier 0.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-s3" xsi:type="archimate:ApplicationService" name="S3 Pricing &amp; Quote">
+      <archimate:documentation>Listini, regole di prezzo, quotazioni e marginalità.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-s4" xsi:type="archimate:ApplicationService" name="S4 Dispatch &amp; Routing">
+      <archimate:documentation>Piani di dispatch, routing SaaS, assegnazioni e what-if. Tier 0.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-s5" xsi:type="archimate:ApplicationService" name="S5 Linehaul &amp; Fleet">
+      <archimate:documentation>Viaggi, driver, veicoli, turni, capacità e telemetria.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-s6" xsi:type="archimate:ApplicationService" name="S6 Last Mile &amp; POD">
+      <archimate:documentation>Task di consegna, tentativi, POD ed evidenze.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-s7" xsi:type="archimate:ApplicationService" name="S7 Visibility &amp; Events">
+      <archimate:documentation>Event log spedizioni, ETA predittivo, cold-chain alert, webhook.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-s8" xsi:type="archimate:ApplicationService" name="S8 Billing &amp; Settlement">
+      <archimate:documentation>Fatturazione, SDI, settlement, riconciliazione e revenue assurance.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-api-gateway" xsi:type="archimate:ApplicationComponent" name="API &amp; Event Gateway">
+      <archimate:documentation>Kong Gateway Enterprise su AKS + Azure Event Hubs (Kafka API); north-south e eventi.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-lakehouse" xsi:type="archimate:ApplicationComponent" name="Lakehouse &amp; Data Products">
+      <archimate:documentation>Databricks + Delta Lake + Unity Catalog; bronze/silver/gold e data product di dominio.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-ai-gateway" xsi:type="archimate:ApplicationComponent" name="AI Gateway &amp; AI Services">
+      <archimate:documentation>Kong AI Gateway + Azure OpenAI EU; routing, token budget, DLP, eval e kill switch.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="app-finops-obs" xsi:type="archimate:ApplicationComponent" name="FinOps &amp; Observability">
+      <archimate:documentation>FOCUS, Kubecost, Token Ledger, OpenTelemetry e ObservaCloud.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="data-customer" xsi:type="archimate:DataObject" name="Customer &amp; Partner Master Data">
+      <archimate:documentation>Dati identificativi, contatti, consensi e profilo partner; classificazione confidential.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="data-order" xsi:type="archimate:DataObject" name="Ordine di trasporto">
+      <archimate:documentation>Ordine, righe, servizio, stato e eccezioni; owner S2.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="data-delivery-pod" xsi:type="archimate:DataObject" name="Delivery &amp; Proof of Delivery">
+      <archimate:documentation>Task di consegna, tentativi, firma, foto e documento POD; owner S6.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="data-shipment-event" xsi:type="archimate:DataObject" name="Event Log Spedizione ed ETA">
+      <archimate:documentation>Eventi CloudEvents, stato, ETA predittivo e alert cold-chain; owner S7.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="data-invoice" xsi:type="archimate:DataObject" name="Fattura e Settlement">
+      <archimate:documentation>Fattura, invio SDI, settlement vettori e riconciliazione; owner S8.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="data-data-product" xsi:type="archimate:DataObject" name="Data Product di dominio">
+      <archimate:documentation>Dataset governato con contratto, freschezza, qualità, owner e retention.</archimate:documentation>
+    </archimate:element>
+  </archimate:folder>
+  <archimate:folder name="Technology" id="folder-technology" type="technology">
+    <archimate:element id="tech-aks-eventhubs" xsi:type="archimate:Node" name="AKS &amp; Event Backbone (Azure EU)">
+      <archimate:documentation>AKS multi-zone, Kong Enterprise HA, Azure Event Hubs (Kafka API), schema registry, DLQ e replay.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="tech-lakehouse" xsi:type="archimate:Node" name="Databricks Lakehouse (Delta + Unity Catalog)">
+      <archimate:documentation>Databricks, Delta Lake, Unity Catalog, ADLS Gen2 EU, dbt, Power BI e MLflow.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="tech-ai-security" xsi:type="archimate:Node" name="AI Runtime &amp; Zero-Trust Security (Azure EU)">
+      <archimate:documentation>Azure OpenAI EU, Entra ID/External ID, Key Vault, WAF, DLP, Defender, private endpoint e CMK.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="tech-finops-obs" xsi:type="archimate:Node" name="FinOps, Observability &amp; DR">
+      <archimate:documentation>Azure Cost Management/FOCUS, Kubecost, Token Ledger, OpenTelemetry/ObservaCloud e DR.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="tech-landingzone" xsi:type="archimate:Node" name="Azure EU Landing Zone — Italy North">
+      <archimate:documentation>Landing zone IaC, Azure Policy, hub/spoke di rete, private endpoint e log centralizzati.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="tech-dr" xsi:type="archimate:Node" name="Sweden Central — Disaster Recovery">
+      <archimate:documentation>Regione secondaria UE per backup, replica dati e DR test Tier 0.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="tech-entra" xsi:type="archimate:SystemSoftware" name="Microsoft Entra ID / External ID" />
+    <archimate:element id="tech-keyvault" xsi:type="archimate:SystemSoftware" name="Azure Key Vault" />
+    <archimate:element id="tech-openai" xsi:type="archimate:SystemSoftware" name="Azure OpenAI EU (modelli in allowlist)" />
+    <archimate:element id="tech-observacloud" xsi:type="archimate:SystemSoftware" name="ObservaCloud + OpenTelemetry" />
+    <archimate:element id="tech-focus" xsi:type="archimate:SystemSoftware" name="FOCUS FinOps Data Store &amp; Token Ledger" />
+  </archimate:folder>
+  <archimate:folder name="Implementation &amp; Migration" id="folder-implementation" type="implementation">
+    <archimate:element id="work-wave-0" xsi:type="archimate:WorkPackage" name="Wave 0 — Fondamenta piattaforma (Q1 2027)">
+      <archimate:documentation>Gateway, eventi, identità, osservabilità, FinOps, AI Gateway e 4 quick win.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="work-wave-1" xsi:type="archimate:WorkPackage" name="Wave 1 — Estrazione domini e canali (Apr–Dic 2027)">
+      <archimate:documentation>S1–S4, S6–S8; portali, Driver App, lakehouse; decommissioning applicazioni consolidate.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="work-wave-2" xsi:type="archimate:WorkPackage" name="Wave 2 — Piattaforma completa (2028)">
+      <archimate:documentation>S5, ERP S/4HANA, WMS API, cold-chain, migrazione moduli residui e spegnimento A01.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="plateau-target" xsi:type="archimate:Plateau" name="Plateau Q4 2028 — Target Architecture">
+      <archimate:documentation>Run target €31,03M/anno, saving €19,82M/anno, A01 spento, zero waiver scaduti.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="deliv-target" xsi:type="archimate:Deliverable" name="Target Architecture 2028">
+      <archimate:documentation>Architettura target API-first, event-driven, data-driven e AI-governata.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="gap-legacy-a01" xsi:type="archimate:Gap" name="Gap — monolite FREIGHT-ONE (A01)">
+      <archimate:documentation>Monolite 1,1M LOC, 42 integrazioni point-to-point; da spegnere entro Q4 2028.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="gap-esb-a23" xsi:type="archimate:Gap" name="Gap — ESB legacy ed EDI point-to-point (A23/A28)">
+      <archimate:documentation>Integrazioni rigide e costose; sostituite da Kong, Event Hubs e Managed EDI.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="gap-edw-a22" xsi:type="archimate:Gap" name="Gap — EDW/ETL batch e forecast Excel (A21/A22/A30)">
+      <archimate:documentation>Latenza 24h e dati non governati; sostituiti dal lakehouse e dai data product.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="gap-ai-shadow" xsi:type="archimate:Gap" name="Gap — piloti AI non governati (A29)">
+      <archimate:documentation>Assenza di registro, budget, DLP e kill switch; chiuso dal consolidamento su AI Gateway.</archimate:documentation>
+    </archimate:element>
+    <archimate:element id="impl-gate-1" xsi:type="archimate:ImplementationEvent" name="Gate 1 — Quick win e fondamenta (Q1 2027)" />
+    <archimate:element id="impl-gate-4" xsi:type="archimate:ImplementationEvent" name="Gate 4 — Decommissioning A01 (Q4 2028)" />
+  </archimate:folder>
+  <archimate:folder name="Relations" id="folder-relations" type="relations">
+    <archimate:element id="rel-cap-c01-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c01" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c02-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c02" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c03-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c03" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c04-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c04" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c05-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c05" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c06-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c06" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c07-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c07" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c08-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c08" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c09-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c09" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c10-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c10" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c11-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c11" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c12-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c12" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c13-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c13" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c14-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c14" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c15-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c15" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c16-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c16" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c17-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c17" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c18-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c18" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c19-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c19" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-cap-c20-outcome" xsi:type="archimate:RealizationRelationship" source="cap-c20" target="mot-outcome-2028" name="realizza" />
+    <archimate:element id="rel-actor-customer-order" xsi:type="archimate:AssignmentRelationship" source="biz-actor-customer" target="biz-proc-order" name="assegnato a" />
+    <archimate:element id="rel-actor-customer-billing" xsi:type="archimate:AssignmentRelationship" source="biz-actor-customer" target="biz-proc-billing" name="assegnato a" />
+    <archimate:element id="rel-actor-driver-delivery" xsi:type="archimate:AssignmentRelationship" source="biz-actor-driver" target="biz-proc-delivery" name="assegnato a" />
+    <archimate:element id="rel-actor-partner-plan" xsi:type="archimate:AssignmentRelationship" source="biz-actor-partner" target="biz-proc-plan" name="assegnato a" />
+    <archimate:element id="rel-actor-ops-plan" xsi:type="archimate:AssignmentRelationship" source="biz-actor-ops" target="biz-proc-plan" name="assegnato a" />
+    <archimate:element id="rel-actor-ops-delivery" xsi:type="archimate:AssignmentRelationship" source="biz-actor-ops" target="biz-proc-delivery" name="assegnato a" />
+    <archimate:element id="rel-actor-finance-billing" xsi:type="archimate:AssignmentRelationship" source="biz-actor-finance" target="biz-proc-billing" name="assegnato a" />
+    <archimate:element id="rel-role-ops-plan" xsi:type="archimate:AssignmentRelationship" source="biz-role-ops" target="biz-proc-plan" name="assegnato a" />
+    <archimate:element id="rel-role-cs-order" xsi:type="archimate:AssignmentRelationship" source="biz-role-cs" target="biz-proc-order" name="assegnato a" />
+    <archimate:element id="rel-role-finance-billing" xsi:type="archimate:AssignmentRelationship" source="biz-role-finance" target="biz-proc-billing" name="assegnato a" />
+    <archimate:element id="rel-proc-order-svc" xsi:type="archimate:RealizationRelationship" source="biz-proc-order" target="biz-svc-order" name="realizza" />
+    <archimate:element id="rel-proc-plan-svc" xsi:type="archimate:RealizationRelationship" source="biz-proc-plan" target="biz-svc-plan" name="realizza" />
+    <archimate:element id="rel-proc-delivery-svc" xsi:type="archimate:RealizationRelationship" source="biz-proc-delivery" target="biz-svc-delivery" name="realizza" />
+    <archimate:element id="rel-proc-billing-svc" xsi:type="archimate:RealizationRelationship" source="biz-proc-billing" target="biz-svc-billing" name="realizza" />
+    <archimate:element id="rel-s1-order" xsi:type="archimate:ServingRelationship" source="app-s1" target="biz-proc-order" name="serve customer &amp; partner" />
+    <archimate:element id="rel-s2-order" xsi:type="archimate:ServingRelationship" source="app-s2" target="biz-proc-order" name="serve ordini e resi" />
+    <archimate:element id="rel-s3-order" xsi:type="archimate:ServingRelationship" source="app-s3" target="biz-proc-order" name="serve pricing e quotazioni" />
+    <archimate:element id="rel-s4-plan" xsi:type="archimate:ServingRelationship" source="app-s4" target="biz-proc-plan" name="serve dispatch e routing" />
+    <archimate:element id="rel-s5-plan" xsi:type="archimate:ServingRelationship" source="app-s5" target="biz-proc-plan" name="serve capacità e linehaul" />
+    <archimate:element id="rel-s6-delivery" xsi:type="archimate:ServingRelationship" source="app-s6" target="biz-proc-delivery" name="serve consegne e POD" />
+    <archimate:element id="rel-s7-delivery" xsi:type="archimate:ServingRelationship" source="app-s7" target="biz-proc-delivery" name="serve tracking ed eventi" />
+    <archimate:element id="rel-s8-billing" xsi:type="archimate:ServingRelationship" source="app-s8" target="biz-proc-billing" name="serve billing e settlement" />
+    <archimate:element id="rel-gw-s2" xsi:type="archimate:ServingRelationship" source="app-api-gateway" target="app-s2" name="espone API ordini" />
+    <archimate:element id="rel-gw-s4" xsi:type="archimate:ServingRelationship" source="app-api-gateway" target="app-s4" name="espone API dispatch" />
+    <archimate:element id="rel-gw-s6" xsi:type="archimate:ServingRelationship" source="app-api-gateway" target="app-s6" name="espone API last mile" />
+    <archimate:element id="rel-gw-s8" xsi:type="archimate:ServingRelationship" source="app-api-gateway" target="app-s8" name="espone API billing" />
+    <archimate:element id="rel-lake-s7" xsi:type="archimate:ServingRelationship" source="app-lakehouse" target="app-s7" name="alimenta event log e ETA" />
+    <archimate:element id="rel-lake-ai" xsi:type="archimate:ServingRelationship" source="app-lakehouse" target="app-ai-gateway" name="fornisce dati e feature governate" />
+    <archimate:element id="rel-ai-s1" xsi:type="archimate:ServingRelationship" source="app-ai-gateway" target="app-s1" name="estrazione documenti" />
+    <archimate:element id="rel-finops-gw" xsi:type="archimate:ServingRelationship" source="app-finops-obs" target="app-api-gateway" name="metering API e token" />
+    <archimate:element id="rel-access-s1-customer" xsi:type="archimate:AccessRelationship" source="app-s1" target="data-customer" name="ReadWrite" accessType="ReadWrite" />
+    <archimate:element id="rel-access-s2-order" xsi:type="archimate:AccessRelationship" source="app-s2" target="data-order" name="ReadWrite" accessType="ReadWrite" />
+    <archimate:element id="rel-access-s3-order" xsi:type="archimate:AccessRelationship" source="app-s3" target="data-order" name="Read" accessType="Read" />
+    <archimate:element id="rel-access-s4-order" xsi:type="archimate:AccessRelationship" source="app-s4" target="data-order" name="Read" accessType="Read" />
+    <archimate:element id="rel-access-s6-pod" xsi:type="archimate:AccessRelationship" source="app-s6" target="data-delivery-pod" name="ReadWrite" accessType="ReadWrite" />
+    <archimate:element id="rel-access-s7-events" xsi:type="archimate:AccessRelationship" source="app-s7" target="data-shipment-event" name="ReadWrite" accessType="ReadWrite" />
+    <archimate:element id="rel-access-s8-invoice" xsi:type="archimate:AccessRelationship" source="app-s8" target="data-invoice" name="ReadWrite" accessType="ReadWrite" />
+    <archimate:element id="rel-lake-product" xsi:type="archimate:AccessRelationship" source="app-lakehouse" target="data-data-product" name="ReadWrite" accessType="ReadWrite" />
+    <archimate:element id="rel-finops-product" xsi:type="archimate:AccessRelationship" source="app-finops-obs" target="data-data-product" name="Read" accessType="Read" />
+    <archimate:element id="rel-tech-aks-gateway" xsi:type="archimate:AssignmentRelationship" source="tech-aks-eventhubs" target="app-api-gateway" name="esegue su AKS / Event Hubs" />
+    <archimate:element id="rel-tech-lakehouse" xsi:type="archimate:AssignmentRelationship" source="tech-lakehouse" target="app-lakehouse" name="esegue su Databricks" />
+    <archimate:element id="rel-tech-ai-security" xsi:type="archimate:AssignmentRelationship" source="tech-ai-security" target="app-ai-gateway" name="esegue su runtime AI sicuro" />
+    <archimate:element id="rel-tech-finops-obs" xsi:type="archimate:AssignmentRelationship" source="tech-finops-obs" target="app-finops-obs" name="esegue su stack FinOps/O11y" />
+    <archimate:element id="rel-landing-zone-dr" xsi:type="archimate:AssociationRelationship" source="tech-landingzone" target="tech-dr" name="DR su regione secondaria UE" />
+    <archimate:element id="rel-ai-openai" xsi:type="archimate:CompositionRelationship" source="tech-ai-security" target="tech-openai" name="include" />
+    <archimate:element id="rel-ai-keyvault" xsi:type="archimate:CompositionRelationship" source="tech-ai-security" target="tech-keyvault" name="include" />
+    <archimate:element id="rel-ai-entra" xsi:type="archimate:CompositionRelationship" source="tech-ai-security" target="tech-entra" name="include" />
+    <archimate:element id="rel-finops-obs-cloud" xsi:type="archimate:CompositionRelationship" source="tech-finops-obs" target="tech-observacloud" name="include" />
+    <archimate:element id="rel-finops-focus" xsi:type="archimate:CompositionRelationship" source="tech-finops-obs" target="tech-focus" name="include" />
+    <archimate:element id="rel-wave0-wave1" xsi:type="archimate:TriggeringRelationship" source="work-wave-0" target="work-wave-1" name="abilita" />
+    <archimate:element id="rel-wave1-wave2" xsi:type="archimate:TriggeringRelationship" source="work-wave-1" target="work-wave-2" name="abilita" />
+    <archimate:element id="rel-wave2-plateau" xsi:type="archimate:AssociationRelationship" source="work-wave-2" target="plateau-target" name="consegue" />
+    <archimate:element id="rel-wave2-deliverable" xsi:type="archimate:RealizationRelationship" source="work-wave-2" target="deliv-target" name="realizza" />
+    <archimate:element id="rel-wave1-gap-esb" xsi:type="archimate:AssociationRelationship" source="work-wave-1" target="gap-esb-a23" name="chiude" />
+    <archimate:element id="rel-wave1-gap-edw" xsi:type="archimate:AssociationRelationship" source="work-wave-1" target="gap-edw-a22" name="chiude" />
+    <archimate:element id="rel-wave0-gap-ai" xsi:type="archimate:AssociationRelationship" source="work-wave-0" target="gap-ai-shadow" name="chiude" />
+    <archimate:element id="rel-wave2-gap-a01" xsi:type="archimate:AssociationRelationship" source="work-wave-2" target="gap-legacy-a01" name="chiude" />
+    <archimate:element id="rel-gate1-wave0" xsi:type="archimate:TriggeringRelationship" source="impl-gate-1" target="work-wave-0" name="autorizza" />
+    <archimate:element id="rel-gate4-wave2" xsi:type="archimate:TriggeringRelationship" source="impl-gate-4" target="work-wave-2" name="verifica" />
+  </archimate:folder>
+  <archimate:folder name="Views" id="folder-views" type="diagrams">
+    <archimate:element id="view-ferrium-target-2028" xsi:type="archimate:ArchimateDiagramModel" name="Ferrium Target Architecture 2028">
+      <archimate:child id="dobj-main-outcome" xsi:type="archimate:DiagramObject" archimateElement="mot-outcome-2028">
+        <archimate:bounds x="176" y="88" width="300" height="88" />
+      </archimate:child>
+      <archimate:child id="dobj-main-cap-c01" xsi:type="archimate:DiagramObject" archimateElement="cap-c01">
+        <archimate:bounds x="492" y="88" width="156" height="88" />
+      </archimate:child>
+      <archimate:child id="dobj-main-cap-c02" xsi:type="archimate:DiagramObject" archimateElement="cap-c02">
+        <archimate:bounds x="656" y="88" width="156" height="88" />
+      </archimate:child>
+      <archimate:child id="dobj-main-cap-c05" xsi:type="archimate:DiagramObject" archimateElement="cap-c05">
+        <archimate:bounds x="820" y="88" width="156" height="88" />
+      </archimate:child>
+      <archimate:child id="dobj-main-cap-c12" xsi:type="archimate:DiagramObject" archimateElement="cap-c12">
+        <archimate:bounds x="984" y="88" width="156" height="88" />
+      </archimate:child>
+      <archimate:child id="dobj-main-cap-c17" xsi:type="archimate:DiagramObject" archimateElement="cap-c17">
+        <archimate:bounds x="1148" y="88" width="156" height="88" />
+      </archimate:child>
+      <archimate:child id="dobj-main-cap-c18" xsi:type="archimate:DiagramObject" archimateElement="cap-c18">
+        <archimate:bounds x="1312" y="88" width="156" height="88" />
+      </archimate:child>
+      <archimate:child id="dobj-main-cap-c20" xsi:type="archimate:DiagramObject" archimateElement="cap-c20">
+        <archimate:bounds x="1476" y="88" width="156" height="88" />
+      </archimate:child>
+      <archimate:child id="dobj-main-actor-customer" xsi:type="archimate:DiagramObject" archimateElement="biz-actor-customer">
+        <archimate:bounds x="176" y="228" width="280" height="56" />
+      </archimate:child>
+      <archimate:child id="dobj-main-actor-driver" xsi:type="archimate:DiagramObject" archimateElement="biz-actor-driver">
+        <archimate:bounds x="470" y="228" width="280" height="56" />
+      </archimate:child>
+      <archimate:child id="dobj-main-actor-partner" xsi:type="archimate:DiagramObject" archimateElement="biz-actor-partner">
+        <archimate:bounds x="764" y="228" width="280" height="56" />
+      </archimate:child>
+      <archimate:child id="dobj-main-actor-ops" xsi:type="archimate:DiagramObject" archimateElement="biz-actor-ops">
+        <archimate:bounds x="1058" y="228" width="280" height="56" />
+      </archimate:child>
+      <archimate:child id="dobj-main-actor-finance" xsi:type="archimate:DiagramObject" archimateElement="biz-actor-finance">
+        <archimate:bounds x="1352" y="228" width="280" height="56" />
+      </archimate:child>
+      <archimate:child id="dobj-main-proc-order" xsi:type="archimate:DiagramObject" archimateElement="biz-proc-order">
+        <archimate:bounds x="176" y="298" width="352" height="58" />
+      </archimate:child>
+      <archimate:child id="dobj-main-proc-plan" xsi:type="archimate:DiagramObject" archimateElement="biz-proc-plan">
+        <archimate:bounds x="544" y="298" width="352" height="58" />
+      </archimate:child>
+      <archimate:child id="dobj-main-proc-delivery" xsi:type="archimate:DiagramObject" archimateElement="biz-proc-delivery">
+        <archimate:bounds x="912" y="298" width="352" height="58" />
+      </archimate:child>
+      <archimate:child id="dobj-main-proc-billing" xsi:type="archimate:DiagramObject" archimateElement="biz-proc-billing">
+        <archimate:bounds x="1280" y="298" width="352" height="58" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-portal" xsi:type="archimate:DiagramObject" archimateElement="app-portal">
+        <archimate:bounds x="176" y="412" width="352" height="54" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-driverapp" xsi:type="archimate:DiagramObject" archimateElement="app-driverapp">
+        <archimate:bounds x="544" y="412" width="352" height="54" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-console" xsi:type="archimate:DiagramObject" archimateElement="app-console">
+        <archimate:bounds x="912" y="412" width="352" height="54" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-edi" xsi:type="archimate:DiagramObject" archimateElement="app-edi">
+        <archimate:bounds x="1280" y="412" width="352" height="54" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-s1" xsi:type="archimate:DiagramObject" archimateElement="app-s1">
+        <archimate:bounds x="176" y="491" width="352" height="59" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-s2" xsi:type="archimate:DiagramObject" archimateElement="app-s2">
+        <archimate:bounds x="544" y="491" width="352" height="59" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-s3" xsi:type="archimate:DiagramObject" archimateElement="app-s3">
+        <archimate:bounds x="912" y="491" width="352" height="59" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-s4" xsi:type="archimate:DiagramObject" archimateElement="app-s4">
+        <archimate:bounds x="1280" y="491" width="352" height="59" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-s5" xsi:type="archimate:DiagramObject" archimateElement="app-s5">
+        <archimate:bounds x="176" y="558" width="352" height="59" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-s6" xsi:type="archimate:DiagramObject" archimateElement="app-s6">
+        <archimate:bounds x="544" y="558" width="352" height="59" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-s7" xsi:type="archimate:DiagramObject" archimateElement="app-s7">
+        <archimate:bounds x="912" y="558" width="352" height="59" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-s8" xsi:type="archimate:DiagramObject" archimateElement="app-s8">
+        <archimate:bounds x="1280" y="558" width="352" height="59" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-api-gateway" xsi:type="archimate:DiagramObject" archimateElement="app-api-gateway">
+        <archimate:bounds x="176" y="644" width="352" height="86" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-lakehouse" xsi:type="archimate:DiagramObject" archimateElement="app-lakehouse">
+        <archimate:bounds x="544" y="644" width="352" height="86" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-ai-gateway" xsi:type="archimate:DiagramObject" archimateElement="app-ai-gateway">
+        <archimate:bounds x="912" y="644" width="352" height="86" />
+      </archimate:child>
+      <archimate:child id="dobj-main-app-finops-obs" xsi:type="archimate:DiagramObject" archimateElement="app-finops-obs">
+        <archimate:bounds x="1280" y="644" width="352" height="86" />
+      </archimate:child>
+      <archimate:child id="dobj-main-tech-aks-eventhubs" xsi:type="archimate:DiagramObject" archimateElement="tech-aks-eventhubs">
+        <archimate:bounds x="176" y="796" width="352" height="132" />
+      </archimate:child>
+      <archimate:child id="dobj-main-tech-lakehouse" xsi:type="archimate:DiagramObject" archimateElement="tech-lakehouse">
+        <archimate:bounds x="544" y="796" width="352" height="132" />
+      </archimate:child>
+      <archimate:child id="dobj-main-tech-ai-security" xsi:type="archimate:DiagramObject" archimateElement="tech-ai-security">
+        <archimate:bounds x="912" y="796" width="352" height="132" />
+      </archimate:child>
+      <archimate:child id="dobj-main-tech-finops-obs" xsi:type="archimate:DiagramObject" archimateElement="tech-finops-obs">
+        <archimate:bounds x="1280" y="796" width="352" height="132" />
+      </archimate:child>
+      <archimate:child id="dobj-main-work-wave-0" xsi:type="archimate:DiagramObject" archimateElement="work-wave-0">
+        <archimate:bounds x="176" y="1014" width="352" height="140" />
+      </archimate:child>
+      <archimate:child id="dobj-main-work-wave-1" xsi:type="archimate:DiagramObject" archimateElement="work-wave-1">
+        <archimate:bounds x="544" y="1014" width="352" height="140" />
+      </archimate:child>
+      <archimate:child id="dobj-main-work-wave-2" xsi:type="archimate:DiagramObject" archimateElement="work-wave-2">
+        <archimate:bounds x="912" y="1014" width="352" height="140" />
+      </archimate:child>
+      <archimate:child id="dobj-main-plateau-target" xsi:type="archimate:DiagramObject" archimateElement="plateau-target">
+        <archimate:bounds x="1280" y="1014" width="352" height="140" />
+      </archimate:child>
+      <archimate:child id="conn-main-tech-0" xsi:type="archimate:Connection" source="dobj-main-tech-aks-eventhubs" target="dobj-main-app-api-gateway" archimateRelationship="rel-tech-aks-gateway">
+        <archimate:sourceAnchor x="176" y="0" />
+        <archimate:targetAnchor x="176" y="86" />
+      </archimate:child>
+      <archimate:child id="conn-main-tech-1" xsi:type="archimate:Connection" source="dobj-main-tech-lakehouse" target="dobj-main-app-lakehouse" archimateRelationship="rel-tech-lakehouse">
+        <archimate:sourceAnchor x="176" y="0" />
+        <archimate:targetAnchor x="176" y="86" />
+      </archimate:child>
+      <archimate:child id="conn-main-tech-2" xsi:type="archimate:Connection" source="dobj-main-tech-ai-security" target="dobj-main-app-ai-gateway" archimateRelationship="rel-tech-ai-security">
+        <archimate:sourceAnchor x="176" y="0" />
+        <archimate:targetAnchor x="176" y="86" />
+      </archimate:child>
+      <archimate:child id="conn-main-tech-3" xsi:type="archimate:Connection" source="dobj-main-tech-finops-obs" target="dobj-main-app-finops-obs" archimateRelationship="rel-tech-finops-obs">
+        <archimate:sourceAnchor x="176" y="0" />
+        <archimate:targetAnchor x="176" y="86" />
+      </archimate:child>
+      <archimate:child id="conn-main-wave-0" xsi:type="archimate:Connection" source="dobj-main-work-wave-0" target="dobj-main-work-wave-1" archimateRelationship="rel-wave0-wave1">
+        <archimate:sourceAnchor x="352" y="70" />
+        <archimate:targetAnchor x="0" y="70" />
+      </archimate:child>
+      <archimate:child id="conn-main-wave-1" xsi:type="archimate:Connection" source="dobj-main-work-wave-1" target="dobj-main-work-wave-2" archimateRelationship="rel-wave1-wave2">
+        <archimate:sourceAnchor x="352" y="70" />
+        <archimate:targetAnchor x="0" y="70" />
+      </archimate:child>
+      <archimate:child id="conn-main-wave-2" xsi:type="archimate:Connection" source="dobj-main-work-wave-2" target="dobj-main-plateau-target" archimateRelationship="rel-wave2-plateau">
+        <archimate:sourceAnchor x="352" y="70" />
+        <archimate:targetAnchor x="0" y="70" />
+      </archimate:child>
+    </archimate:element>
+    <archimate:element id="view-ferrium-transition-roadmap" xsi:type="archimate:ArchimateDiagramModel" name="Transition Roadmap">
+      <archimate:child id="dobj-roadmap-work-wave-0" xsi:type="archimate:DiagramObject" archimateElement="work-wave-0">
+        <archimate:bounds x="40" y="70" width="340" height="110" />
+      </archimate:child>
+      <archimate:child id="dobj-roadmap-work-wave-1" xsi:type="archimate:DiagramObject" archimateElement="work-wave-1">
+        <archimate:bounds x="430" y="70" width="340" height="110" />
+      </archimate:child>
+      <archimate:child id="dobj-roadmap-work-wave-2" xsi:type="archimate:DiagramObject" archimateElement="work-wave-2">
+        <archimate:bounds x="820" y="70" width="340" height="110" />
+      </archimate:child>
+      <archimate:child id="dobj-roadmap-plateau-target" xsi:type="archimate:DiagramObject" archimateElement="plateau-target">
+        <archimate:bounds x="820" y="270" width="340" height="120" />
+      </archimate:child>
+      <archimate:child id="dobj-roadmap-deliv-target" xsi:type="archimate:DiagramObject" archimateElement="deliv-target">
+        <archimate:bounds x="430" y="270" width="340" height="120" />
+      </archimate:child>
+      <archimate:child id="dobj-roadmap-gap-ai-shadow" xsi:type="archimate:DiagramObject" archimateElement="gap-ai-shadow">
+        <archimate:bounds x="40" y="270" width="340" height="120" />
+      </archimate:child>
+      <archimate:child id="dobj-roadmap-gap-esb-a23" xsi:type="archimate:DiagramObject" archimateElement="gap-esb-a23">
+        <archimate:bounds x="40" y="450" width="340" height="110" />
+      </archimate:child>
+      <archimate:child id="dobj-roadmap-gap-edw-a22" xsi:type="archimate:DiagramObject" archimateElement="gap-edw-a22">
+        <archimate:bounds x="430" y="450" width="340" height="110" />
+      </archimate:child>
+      <archimate:child id="dobj-roadmap-gap-legacy-a01" xsi:type="archimate:DiagramObject" archimateElement="gap-legacy-a01">
+        <archimate:bounds x="820" y="450" width="340" height="110" />
+      </archimate:child>
+      <archimate:child id="conn-roadmap-wave-0" xsi:type="archimate:Connection" source="dobj-roadmap-work-wave-0" target="dobj-roadmap-work-wave-1" archimateRelationship="rel-wave0-wave1">
+        <archimate:sourceAnchor x="340" y="55" />
+        <archimate:targetAnchor x="0" y="55" />
+      </archimate:child>
+      <archimate:child id="conn-roadmap-wave-1" xsi:type="archimate:Connection" source="dobj-roadmap-work-wave-1" target="dobj-roadmap-work-wave-2" archimateRelationship="rel-wave1-wave2">
+        <archimate:sourceAnchor x="340" y="55" />
+        <archimate:targetAnchor x="0" y="55" />
+      </archimate:child>
+      <archimate:child id="conn-roadmap-wave-2" xsi:type="archimate:Connection" source="dobj-roadmap-work-wave-2" target="dobj-roadmap-plateau-target" archimateRelationship="rel-wave2-plateau">
+        <archimate:sourceAnchor x="170" y="110" />
+        <archimate:targetAnchor x="170" y="0" />
+      </archimate:child>
+      <archimate:child id="conn-roadmap-deliverable" xsi:type="archimate:Connection" source="dobj-roadmap-work-wave-2" target="dobj-roadmap-deliv-target" archimateRelationship="rel-wave2-deliverable">
+        <archimate:sourceAnchor x="0" y="110" />
+        <archimate:targetAnchor x="340" y="0" />
+      </archimate:child>
+    </archimate:element>
+  </archimate:folder>
+</archimate:model>

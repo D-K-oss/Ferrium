@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Processo di Architecture Review, tier, SLA e waiver
+    url: https://github.com/D-K-oss/Ferrium/blob/main/docs/06-architecture-review-governance.md
+    about: Leggi il processo e i guardrail prima di aprire una richiesta di review.
+  - name: FinOps, AI Governance e guardrail
+    url: https://github.com/D-K-oss/Ferrium/blob/main/docs/04-finops-ai-governance.md
+    about: Allocazione costi/token, sicurezza, resilienza, conformità e kill switch.
+  - name: Policy as code e template
+    url: https://github.com/D-K-oss/Ferrium/tree/main/policies
+    about: Guardrail Rego/OPA, tagging FinOps e template operativi del repository.

@@ -1,0 +1,102 @@
+# AI Use Case Intake — Ferrium Logistics
+# Da compilare PRIMA di sviluppare o acquistare qualsiasi use case AI.
+# Alimenta il Registro AI, la classificazione R1-R3 e l'AI Gateway.
+# Rif. policy: policies/ai-guardrails.rego e docs/04-finops-ai-governance.md §5.
+
+apiVersion: ferrium.example/v1
+kind: AIUseCaseIntake
+
+metadata:
+  use_case_id: UC-014-document-extraction
+  name: "Estrazione automatica documenti di trasporto"
+  submitted_by: "owner.ai@ferrium.example"
+  submitted_at: "2027-01-20"
+  status: "draft"                 # draft | in_review | approved | rejected | retired
+
+ownership:
+  business_sponsor: "Head of Operations"
+  ai_product_owner: "team-ai@ferrium.example"
+  capability_id: "C20"
+  related_capabilities: ["C01", "C12"]
+  domain: "Data & AI"
+  cost_center: "CC-5100-DataAI"
+  service: "docs-ai"
+
+use_case:
+  problem: "Estrazione manuale di dati da documenti di trasporto ebollettini con errori e tempi di ciclo elevati."
+  description: "OCR + modello linguistico per estrarre campi strutturati; revisione umana sugli scostamenti oltre soglia."
+  users: ["operations", "customer_service"]
+  decision_impact: "support"      # support | automated | high_impact (ammessi: support/automated solo con human oversight)
+  expected_benefit: "Riduzione tempo di inserimento e errori; costo per documento da €0,0114 a €0,0032."
+  non_goals: ["Nessuna decisione automatica su credito, HR o sicurezza"]
+
+risk_and_compliance:
+  eu_ai_act_context: "limited"    # minimal | limited | high_risk | prohibited — compilare con Legal/DPO
+  ferrium_risk_tier: "R2"         # R1 | R2 | R3 (R0/R4 vietati; in dubbio usare R3)
+  contains_pii: true
+  pii_categories: ["nome", "indirizzo", "firma"]
+  data_classification: "confidential"
+  dpia_required: true
+  dpia_ref: "DPIA-2027-004"
+  fria_required: false
+  fria_ref: ""
+  eu_data_residency: true
+  training_on_ferrium_data: false
+  transparency_to_users: "Indicazione 'contenuto generato da AI' e revisione umana prima della conferma."
+  human_oversight: true
+  human_oversight_role: "Operations specialist conferma i campi estratti sotto o sopra soglia."
+
+data:
+  sources:
+    - "Documenti di trasporto caricati nel portale clienti (S1)"
+    - "Knowledge base approvata e versionata (S2)"
+  rag_required: true
+  rag_sources_approved_by: "Data Governance + DPO"
+  retention_days: 30
+  logging: "Log redatti con trace_id e ai_use_case; nessun contenuto PII non mascherato."
+  zero_retention_provider: false
+
+model:
+  provider: "Azure OpenAI (EU Data Boundary)"
+  model_id: "gpt-4.1-mini"
+  model_version: "2026-xx (pinnata)"
+  fallback_model: "modello EU secondario in allowlist"
+  provider_allowlisted: true
+  prompt_version: "docs-extract-v3"
+  output_schema: "json-schema://docs-extract-v3"
+
+economics_and_finops:
+  budget_code: "OPEX-2027-AI-001"
+  token_budget_eur: 45000
+  expected_annual_documents: 1200000
+  expected_cost_per_unit_eur: 0.0032
+  unit_name: "documento"
+  baseline_cost_per_unit_eur: 0.0114
+  chargeback: true
+  savings_owner: "FinOps Lead"
+
+quality_and_eval:
+  golden_set: "eval/docs-extract-golden-v2 (>= 500 documenti etichettati)"
+  quality_threshold: "accuracy >= 98% sui campi critici; F1 >= 0.97"
+  eval_frequency: "pre-release e settimanale in produzione"
+  drift_monitoring: "PSI/K-S su distribuzione documenti; alert se drift > soglia"
+  red_team: "Prompt injection e data exfiltration testati prima del go-live"
+
+controls:
+  kill_switch: true
+  kill_switch_runbook: "docs/runbooks/kill-switch-docsai.md"
+  fallback_process: "Inserimento manuale da parte del team Operations"
+  rate_limit_per_minute: 600
+  max_output_tokens: 800
+  dlp_scan_input_output: true
+  prompt_injection_scan: true
+  allow_tool_calls: false
+
+review:
+  requested_tier: 2               # calcolato dalla pipeline; R3 -> Tier 3 + AI Governance Committee
+  ai_governance_committee_approval: "pending"
+  dpo_approval: "pending"
+  security_review: "pending"
+  go_live_date_target: "2027-03-31"
+
+notes: "Pilota A29 DocsAI migrato forzatamente su AI Gateway nel Q1 2027."

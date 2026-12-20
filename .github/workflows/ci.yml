@@ -1,0 +1,174 @@
+name: CI — Ferrium Blueprint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  OPA_VERSION: "1.23.3"
+  KUBECTL_VERSION: "v1.31.4"
+  PORTAL_IMAGE: ferrium-blueprint:ci
+
+jobs:
+  validate:
+    name: Validazione blueprint, policy e portale
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Setup OPA
+        uses: open-policy-agent/setup-opa@v2
+        with:
+          version: ${{ env.OPA_VERSION }}
+
+      - name: Installa dipendenze Python
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "markdown==3.10.1" "PyYAML>=6.0,<7" "Pillow>=10,<13"
+
+      - name: Test policy Rego (OPA)
+        run: opa test policies -v
+
+      - name: Verifica rigenerazione modello ArchiMate (nativo + SVG)
+        run: |
+          python scripts/generate_archimate.py
+          git diff --exit-code -- diagrams/archimate-model.archimate diagrams/archimate-model.svg
+
+      - name: Verifica rigenerazione export PNG
+        run: |
+          python scripts/export_archimate_png.py
+          git diff --exit-code -- diagrams/archimate-model.png
+
+      - name: Build portale statico (strict)
+        run: python scripts/build_site.py --output dist --strict
+
+      - name: Validazione repository (richiede OPA)
+        run: python scripts/validate_repo.py --require-opa
+
+      - name: Upload portale statico
+        uses: actions/upload-artifact@v4
+        with:
+          name: ferrium-portal-dist
+          path: dist/
+          retention-days: 7
+          if-no-files-found: error
+
+  manifests:
+    name: Render manifest Kubernetes e OpenShift
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: ${{ env.KUBECTL_VERSION }}
+
+      - name: Render Kustomize — Kubernetes
+        run: |
+          set -euo pipefail
+          kubectl kustomize deploy/kubernetes > /tmp/kubernetes-rendered.yaml
+          for kind in Namespace ServiceAccount Deployment Service Ingress HorizontalPodAutoscaler PodDisruptionBudget NetworkPolicy; do
+            grep -q "kind: ${kind}" /tmp/kubernetes-rendered.yaml || { echo "Risorsa mancante: ${kind}"; exit 1; }
+          done
+          echo "Kubernetes: $(grep -c '^kind:' /tmp/kubernetes-rendered.yaml) risorse renderizzate"
+
+      - name: Render Kustomize — OpenShift
+        run: |
+          set -euo pipefail
+          kubectl kustomize deploy/openshift > /tmp/openshift-rendered.yaml
+          for kind in Namespace ServiceAccount ImageStream BuildConfig Deployment Service Route PodDisruptionBudget NetworkPolicy; do
+            grep -q "kind: ${kind}" /tmp/openshift-rendered.yaml || { echo "Risorsa mancante: ${kind}"; exit 1; }
+          done
+          echo "OpenShift: $(grep -c '^kind:' /tmp/openshift-rendered.yaml) risorse renderizzate"
+
+  container:
+    name: Build e smoke test immagine hardened
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: validate
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Calcola metadati build
+        id: meta
+        run: echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build immagine
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          load: true
+          tags: ${{ env.PORTAL_IMAGE }}
+          build-args: |
+            PORTAL_REVISION=${{ github.sha }}
+            BUILD_DATE=${{ steps.meta.outputs.created }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Avvia container hardened
+        run: |
+          set -euo pipefail
+          docker run -d --name ferrium-blueprint \
+            --read-only \
+            --tmpfs /tmp:rw,noexec,nosuid,size=32m \
+            --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            --publish 127.0.0.1:18080:8080 \
+            "$PORTAL_IMAGE"
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18080/healthz >/dev/null 2>&1; then
+              echo "Portale pronto dopo ${attempt}s"
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:18080/healthz >/dev/null
+
+      - name: Verifica hardening runtime
+        run: |
+          set -euo pipefail
+          uid="$(docker inspect -f '{{.Config.User}}' ferrium-blueprint)"
+          echo "USER immagine: ${uid}"
+          test "${uid}" = "101"
+          ro="$(docker inspect -f '{{.HostConfig.ReadonlyRootfs}}' ferrium-blueprint)"
+          echo "ReadonlyRootfs: ${ro}"
+          test "${ro}" = "true"
+          # Il container non deve avere privilegi: CapDrop contiene ALL
+          docker inspect -f '{{.HostConfig.CapDrop}}' ferrium-blueprint | grep -qi "ALL"
+
+      - name: Smoke test HTTP, header di sicurezza e contenuti
+        run: bash scripts/smoke_container.sh http://127.0.0.1:18080
+
+      - name: Log del container (in caso di errore)
+        if: failure()
+        run: docker logs ferrium-blueprint || true
+
+      - name: Cleanup
+        if: always()
+        run: docker rm -f ferrium-blueprint || true

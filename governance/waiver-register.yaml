@@ -1,0 +1,80 @@
+# Ferrium Logistics — Registro dei waiver di architettura
+# Fonte di verità unica per deroghe temporanee ai guardrail (docs/06-architecture-review-governance.md §6).
+# Validato da scripts/validate_repo.py; le modifiche richiedono PR approvata dall'Architecture Review Board.
+apiVersion: ferrium.example/v1
+kind: ArchitectureWaiverRegister
+
+metadata:
+  name: ferrium-architecture-waiver-register
+  version: "1.0.0"
+  owner: "Head of Architecture"
+  custodian: "Architecture Review Office (ARO)"
+  approvedBy: "Architecture Review Board"
+  effectiveDate: "2027-01-01"
+  lastReviewedOn: "2026-12-18"
+  nextReviewOn: "2027-01-15"
+  sourceOfTruth: "governance/waiver-register.yaml"
+  cadence: "Revisione mensile ARO; audit semestrale; conteggio attivi/scaduti nel QBR CTO/CFO"
+
+policy:
+  ref: "policies/finops/tagging-policy.yaml"
+  path: "waivers"
+  maxDurationDays: 90
+  renewalAllowed: false
+  extensionRule: >-
+    Nessun rinnovo o proroga automatica né in-place. Un'eventuale estensione richiede
+    approvazione del tier superiore, un piano di rimozione aggiornato e un nuovo waiver
+    datato che sostituisce il precedente (supersedes). Il registro non ammette waiver
+    attivi oltre la data di scadenza.
+  expiryBehavior: >-
+    Alla scadenza il waiver si chiude automaticamente; se il guardrail risulta ancora
+    violato, la pipeline e il deploy in produzione vengono bloccati senza eccezioni.
+  nonWaivableGuardrails:
+    - "AI-001"   # registro e classificazione use case AI (R0/R4 vietati)
+    - "AI-003"   # residenza EU e divieto di training provider su dati Ferrium
+    - "SEC-001"  # autenticazione OAuth 2.1/OIDC o mTLS sulle API esposte
+    - "SEC-002"  # nessun segreto nel codice; cifratura a riposo e in transito
+    - "LEG-001"  # freeze nuovi moduli su FREIGHT-ONE (A01)
+    - "DATA-001 — residenza UE per dati personali e classificati"  # non derogabile (docs/06 §6.1)
+  requiredFields:
+    - waiver_id          # formato W-YYYY-NNN, univoco
+    - guardrail_id       # guardrail derogato, non elencato tra i nonWaivableGuardrails
+    - service            # servizio, workload o applicazione (A01–A30 / S1–S8)
+    - requested_by       # team richiedente
+    - owner              # responsabile della compensazione e della rimozione
+    - justification      # motivazione verificabile
+    - risk               # basso | medio | alto
+    - compensating_controls  # elenco non vuoto di controlli compensativi attivi
+    - removal_plan       # piano datato di rimozione della deroga
+    - requested_on       # data richiesta (ISO 8601)
+    - expires_on         # data scadenza (ISO 8601), ≤ requested_on + 90 giorni
+    - status             # proposed | approved | rejected | expired | closed
+    - approved_by        # ARB / Head of Architecture / tier superiore
+    - evidence           # link a verbale/issue/decision record
+  approvalMatrix:
+    tier1: "Head of Architecture"
+    tier2: "ARB delegate + Security (se impatta sicurezza o dati)"
+    tier3: "Architecture Review Board"
+  evidenceRule: "Ogni waiver approvato referenzia un verbale o decision record (es. AR-2027-NNN) e la issue di review."
+
+# Esempio NON attivo (wipe come modello; rimuovere il commento solo dopo approvazione):
+# waivers:
+#   - waiver_id: "W-2027-014"
+#     guardrail_id: "RES-002"
+#     service: "legacy-billing-adapter"
+#     requested_by: "finance-systems-team"
+#     owner: "head-of-architecture"
+#     justification: "Adapter temporaneo verso il monolite fino al decommissioning Q4 2028"
+#     risk: "medio"
+#     compensating_controls:
+#       - "Circuit breaker e timeout 3s sul proxy strangler"
+#       - "Monitoraggio error rate e alert SEV-2"
+#       - "Nessuna modifica di schema senza parallel run"
+#     removal_plan: "Rimozione dell'adapter con A01 Q4 2028; dismissione anticipata se S8 copre il 100% del billing."
+#     requested_on: "2027-07-02"
+#     expires_on: "2027-09-30"          # massimo 90 giorni
+#     status: "approved"
+#     approved_by: "architecture-review-board"
+#     evidence: "AR-2027-014"
+
+waivers: []

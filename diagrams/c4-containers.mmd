@@ -1,0 +1,91 @@
+C4Container
+title Container Diagram - Ferrium Target Architecture (API-first, composable)
+
+Person(customer, "Cliente B2B", "Ordini, tracking, documenti")
+Person(driver, "Driver", "Consegne e POD")
+Person(partner, "Vettore partner", "Capacita, viaggi, documenti, settlement")
+Person(ops, "Operations e CS", "Eccezioni e assistenza")
+Person(finance, "Finance", "Fatturazione e controlling")
+
+System_Boundary(edge, "Edge, Identity e API") {
+Container(gateway, "API & Event Gateway", "Kong Gateway Enterprise", "OAuth2.1, rate limit, WAF, routing, API catalog, AI proxy")
+Container(identity, "Identity Broker", "Entra ID + Entra External ID", "SSO workforce, CIAM clienti/partner, workload identity, SCIM")
+}
+
+System_Boundary(experience, "Experience Layer") {
+Container(portal, "Customer & Partner Portal", "Next.js su AKS", "Self-service ordini, tracking, documenti, B2B partner")
+Container(driverapp, "Driver App", "React Native", "Task consegna, POD offline-first, anomalie")
+Container(console, "Operations Console", "React + BFF", "Eccezioni, dispatch assistito, customer service")
+}
+
+System_Boundary(core, "Composable Core - 8 domini su AKS") {
+Container(customer_svc, "Customer & Partner Service", "Java / Spring Boot", "Anagrafica clienti e partner, onboarding, consensi")
+Container(order_svc, "Order & Returns Service", "Java / Spring Boot", "Ordini, validazione, resi ed eccezioni")
+Container(pricing_svc, "Pricing & Quote Service", "Java / Spring Boot", "Listini, regole prezzo, quotazioni e margine")
+Container(dispatch_svc, "Dispatch & Routing Service", "Java / Spring Boot", "Piani di dispatch, orchestrazione routing SaaS")
+Container(fleet_svc, "Linehaul & Fleet Service", "Java / Spring Boot", "Viaggi, driver, veicoli, capacita")
+Container(lastmile_svc, "Last Mile & POD Service", "Java / Spring Boot", "Task di consegna, POD, evidenze")
+Container(visibility_svc, "Visibility & Event Service", "Go / Node.js", "Event log spedizioni, ETA, cold-chain alert, webhook")
+Container(billing_svc, "Billing & Settlement Service", "Java / Spring Boot", "Fatturazione, settlement, riconciliazione, revenue assurance")
+Container(events, "Event Backbone", "Azure Event Hubs - Kafka API", "Eventi di dominio CloudEvents, schema registry, DLQ, replay")
+}
+
+System_Boundary(platform, "Platform, Data e AI") {
+Container(integration, "Managed EDI / B2B Adapter", "Servizio gestito + adapter", "AS2, EDIFACT, API partner")
+Container(lakehouse, "Lakehouse & Data Products", "Databricks + Delta Lake + Unity Catalog", "Bronze/Silver/Gold, CDC, data contract, semantic layer")
+Container(ai_gateway, "AI Gateway & Services", "Kong AI Gateway + Azure OpenAI EU", "Model routing, token budget, DLP, RAG, eval, kill switch")
+ContainerDb(finops, "FinOps Data Store", "FOCUS + Cost Management + Kubecost", "Allocazione costi, showback, budget, anomalie, token ledger")
+Container(obs, "Observability", "OpenTelemetry + ObservaCloud", "Metriche, tracce, log, SLO, error budget")
+}
+
+System_Ext(legacy, "FREIGHT-ONE (legacy)", "Monolite in strangler fino a Q4 2028")
+System_Ext(route, "Route Optimization SaaS", "Motore di ottimizzazione")
+System_Ext(wms, "WarehousePro WMS", "Magazzino e cross-dock")
+System_Ext(erp, "SAP S/4HANA Cloud", "ERP finance e procurement")
+System_Ext(crm, "CRM Cloud", "Sales e account")
+System_Ext(edi_ext, "Partner EDI / API", "Vettori e clienti B2B")
+System_Ext(sdi, "SDI / e-invoicing", "Fatturazione elettronica")
+
+Rel(customer, portal, "Usa", "HTTPS")
+Rel(partner, portal, "Usa", "HTTPS")
+Rel(driver, driverapp, "Usa", "HTTPS / offline")
+Rel(ops, console, "Usa", "HTTPS")
+Rel(finance, console, "Usa", "HTTPS")
+Rel(portal, gateway, "Chiama API", "HTTPS / OIDC")
+Rel(driverapp, gateway, "Chiama BFF e API", "HTTPS / OIDC")
+Rel(console, gateway, "Chiama API", "HTTPS / OIDC")
+Rel(gateway, identity, "Valida token", "OIDC")
+Rel(gateway, order_svc, "Instrada /orders /returns", "HTTP/gRPC")
+Rel(gateway, pricing_svc, "Instrada /quotes /pricing", "HTTP/gRPC")
+Rel(gateway, dispatch_svc, "Instrada /dispatch-plans", "HTTP/gRPC")
+Rel(gateway, lastmile_svc, "Instrada /deliveries /pod", "HTTP/gRPC")
+Rel(gateway, visibility_svc, "Instrada /tracking", "HTTP/gRPC")
+Rel(gateway, billing_svc, "Instrada /invoices /settlements", "HTTP/gRPC")
+Rel(gateway, ai_gateway, "Instrada richieste AI", "HTTPS / mTLS")
+Rel(order_svc, events, "Pubblica eventi ordine/reso", "Kafka")
+Rel(pricing_svc, events, "Pubblica eventi pricing", "Kafka")
+Rel(dispatch_svc, events, "Pubblica eventi dispatch", "Kafka")
+Rel(fleet_svc, events, "Pubblica eventi viaggio", "Kafka")
+Rel(lastmile_svc, events, "Pubblica eventi consegna/POD", "Kafka")
+Rel(billing_svc, events, "Pubblica eventi billing", "Kafka")
+Rel(visibility_svc, events, "Consuma eventi e pubblica stato", "Kafka")
+Rel(dispatch_svc, route, "Chiama ottimizzatore", "HTTPS / API")
+Rel(order_svc, legacy, "Facade e CDC in transizione", "API / CDC")
+Rel(lastmile_svc, legacy, "Facade in transizione", "API")
+Rel(dispatch_svc, wms, "Sincronizza movimenti", "API / eventi")
+Rel(billing_svc, erp, "Registra fatture", "API / eventi")
+Rel(billing_svc, sdi, "Invia e-invoice", "API / PEC")
+Rel(customer_svc, crm, "Sincronizza account", "API / eventi")
+Rel(integration, gateway, "Espone API partner", "HTTPS / mTLS")
+Rel(integration, edi_ext, "Scambia EDI", "AS2 / EDIFACT")
+Rel(order_svc, integration, "Ordini B2B", "Kafka")
+Rel(events, lakehouse, "Streaming CDC e CDC capture", "Kafka / Auto Loader")
+Rel(lakehouse, ai_gateway, "Fornisce dati e feature governate", "Unity Catalog")
+Rel(customer_svc, ai_gateway, "Richiede estrazione documenti", "HTTPS")
+Rel(ai_gateway, lakehouse, "Legge knowledge base e log", "API")
+Rel(gateway, obs, "Esporta telemetria", "OTLP")
+Rel(events, obs, "Esporta metriche", "OTLP")
+Rel(gateway, finops, "Esporta metering API e token", "FOCUS / eventi")
+Rel(lakehouse, finops, "Esporta costi e usage", "FOCUS")
+
+UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="2")

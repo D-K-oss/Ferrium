@@ -1,0 +1,28 @@
+# Build e output locali
+dist/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Ambienti e dipendenze locali
+.venv/
+venv/
+env/
+node_modules/
+
+# Editor e sistema
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Segreti e file locali (non devono mai entrare nel repository)
+.env
+.env.*
+*.pem
+*.key

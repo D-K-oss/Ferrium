@@ -1,0 +1,17 @@
+# Default deny: il pod del portale non ha traffico in ingresso o in uscita
+# se non esplicitamente consentito da networkpolicy-allow.yaml.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ferrium-blueprint-default-deny
+  namespace: ferrium-blueprint
+  labels:
+    app.kubernetes.io/name: ferrium-blueprint
+    app.kubernetes.io/part-of: ferrium-blueprint
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: ferrium-blueprint
+  policyTypes:
+    - Ingress
+    - Egress

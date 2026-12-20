@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1260" viewBox="0 0 1680 1260" role="img" aria-labelledby="archimate-title archimate-desc">
+<title id="archimate-title">Ferrium Composable Logistics Platform — Target Architecture 2028 (ArchiMate 3.2)</title>
+<desc id="archimate-desc">Vista ArchiMate semplificata: strategy e motivation, business, application con 8 servizi di dominio, technology Azure EU e implementation/migration con tre wave e plateau Q4 2028.</desc>
+<rect x="0" y="0" width="1680" height="1260" fill="#f4f7fb"/>
+<text x="30" y="30" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Ferrium Composable Logistics Platform — Target Architecture 2028</text>
+<text x="30" y="49" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Da FREIGHT-ONE a piattaforma API-first, event-driven, data-driven e AI-governata · scenario illustrativo Ferrium Logistics S.p.A.</text>
+<text x="1652" y="29" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a" text-anchor="end" opacity="1.0" >Azure EU · Italy North (primaria) — Sweden Central (DR)</text>
+<text x="1652" y="48" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="end" opacity="1.0" >ArchiMate 3.2 · Fonte: diagrams/archimate-model.archimate · 20 capability · 8 servizi di dominio</text>
+<rect x="28" y="64" width="1624" height="130" rx="12" fill="#fbf9ff" stroke="#ddd6fe" stroke-width="1.4"/>
+<rect x="28" y="64" width="128" height="130" rx="12" fill="#5b21b6"/>
+<rect x="142" y="64" width="14" height="130" fill="#5b21b6"/>
+<text x="92.0" y="125.4" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >STRATEGY &amp;</text>
+<text x="92.0" y="140.4" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >MOTIVATION</text>
+<rect x="28" y="210" width="1624" height="164" rx="12" fill="#f5feff" stroke="#a5f3fc" stroke-width="1.4"/>
+<rect x="28" y="210" width="128" height="164" rx="12" fill="#0e7490"/>
+<rect x="142" y="210" width="14" height="164" fill="#0e7490"/>
+<text x="92.0" y="295.9" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >BUSINESS</text>
+<rect x="28" y="390" width="1624" height="362" rx="12" fill="#f7faff" stroke="#bfdbfe" stroke-width="1.4"/>
+<rect x="28" y="390" width="128" height="362" rx="12" fill="#1d4ed8"/>
+<rect x="142" y="390" width="14" height="362" fill="#1d4ed8"/>
+<text x="92.0" y="574.9" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >APPLICATION</text>
+<rect x="28" y="768" width="1624" height="194" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+<rect x="28" y="768" width="128" height="194" rx="12" fill="#334155"/>
+<rect x="142" y="768" width="14" height="194" fill="#334155"/>
+<text x="92.0" y="868.9" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >TECHNOLOGY</text>
+<rect x="28" y="978" width="1624" height="258" rx="12" fill="#fffdf5" stroke="#fde68a" stroke-width="1.4"/>
+<rect x="28" y="978" width="128" height="258" rx="12" fill="#b45309"/>
+<rect x="142" y="978" width="14" height="258" fill="#b45309"/>
+<text x="92.0" y="1103.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >IMPLEMENTATION</text>
+<text x="92.0" y="1118.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >&amp; MIGRATION</text>
+<line x1="92.0" y1="196.0" x2="92.0" y2="203.0" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/><polygon points="92.0,208.0 88.7,202.0 95.3,202.0" fill="#64748b"/>
+<line x1="92.0" y1="376.0" x2="92.0" y2="383.0" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/><polygon points="92.0,388.0 88.7,382.0 95.3,382.0" fill="#64748b"/>
+<line x1="92.0" y1="754.0" x2="92.0" y2="761.0" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/><polygon points="92.0,766.0 88.7,760.0 95.3,760.0" fill="#64748b"/>
+<line x1="92.0" y1="964.0" x2="92.0" y2="971.0" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/><polygon points="92.0,976.0 88.7,970.0 95.3,970.0" fill="#64748b"/>
+<text x="176" y="405" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#1e40af" text-anchor="start" opacity="1.0" >EXPERIENCE CHANNELS</text>
+<text x="176" y="484" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#1e40af" text-anchor="start" opacity="1.0" >DOMAIN SERVICES S1–S8 · BOUNDED CONTEXT, UNICO OWNER DEL DATO, TIER 0/1</text>
+<text x="176" y="636" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#3730a3" text-anchor="start" opacity="1.0" >SHARED PLATFORM · API-FIRST, EVENTI, DATI E AI GOVERNATI</text>
+<line x1="352.0" y1="730.0" x2="352.0" y2="789.0" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/><polygon points="352.0,795.0 348.1,788.0 355.9,788.0" fill="#64748b"/>
+<line x1="720.0" y1="730.0" x2="720.0" y2="789.0" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/><polygon points="720.0,795.0 716.1,788.0 723.9,788.0" fill="#64748b"/>
+<line x1="1088.0" y1="730.0" x2="1088.0" y2="789.0" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/><polygon points="1088.0,795.0 1084.2,788.0 1091.8,788.0" fill="#64748b"/>
+<line x1="1456.0" y1="730.0" x2="1456.0" y2="789.0" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/><polygon points="1456.0,795.0 1452.2,788.0 1459.8,788.0" fill="#64748b"/>
+<line x1="529.0" y1="1084.0" x2="537.0" y2="1084.0" stroke="#b45309" stroke-width="2.0" stroke-linecap="round"/><polygon points="543.0,1084.0 536.0,1087.8 536.0,1080.2" fill="#b45309"/>
+<line x1="897.0" y1="1084.0" x2="905.0" y2="1084.0" stroke="#b45309" stroke-width="2.0" stroke-linecap="round"/><polygon points="911.0,1084.0 904.0,1087.8 904.0,1080.2" fill="#b45309"/>
+<line x1="1265.0" y1="1084.0" x2="1273.0" y2="1084.0" stroke="#b45309" stroke-width="2.0" stroke-linecap="round"/><polygon points="1279.0,1084.0 1272.0,1087.8 1272.0,1080.2" fill="#b45309"/>
+<line x1="176" y1="1176" x2="1632" y2="1176" stroke="#fcd34d" stroke-width="1.2"/>
+<text x="176" y="1198" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" font-weight="600" fill="#78350f" text-anchor="start" opacity="1.0" >Exit criteria: decommissioning verificato · run-rate misurato da FinOps · SLO Tier 0 rispettati · riconciliazione billing &lt;0,1% · nessun dual-write</text>
+<rect x="178" y="91" width="300" height="88" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="176" y="88" width="300" height="88" rx="9" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
+<rect x="177" y="97" width="4" height="70" rx="2" fill="#6d28d9"/>
+<text x="188" y="112" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="12.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Outcome 2028</text>
+<text x="188" y="130.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Run applicativo −39% (−€19,82M/anno)</text>
+<text x="188" y="144.5" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Tier 0 ≥99,95% · time-to-data &lt;15 min</text>
+<text x="188" y="159.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Forecast MAPE 18% → 11% · AI governata</text>
+<rect x="494" y="91" width="156" height="88" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="492" y="88" width="156" height="88" rx="9" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.3"/>
+<rect x="493" y="97" width="4" height="70" rx="2" fill="#7c3aed"/>
+<rect x="504" y="99" width="30.0" height="16" rx="8" fill="#7c3aed"/>
+<text x="519.0" y="110.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >C01</text>
+<text x="504" y="132" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Order Capture &amp;</text>
+<text x="504" y="146" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Customer Onboarding</text>
+<rect x="658" y="91" width="156" height="88" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="656" y="88" width="156" height="88" rx="9" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.3"/>
+<rect x="657" y="97" width="4" height="70" rx="2" fill="#7c3aed"/>
+<rect x="668" y="99" width="30.0" height="16" rx="8" fill="#7c3aed"/>
+<text x="683.0" y="110.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >C02</text>
+<text x="668" y="132" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Dispatch Planning</text>
+<text x="668" y="146" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >&amp; Route Optimization</text>
+<rect x="822" y="91" width="156" height="88" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="820" y="88" width="156" height="88" rx="9" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.3"/>
+<rect x="821" y="97" width="4" height="70" rx="2" fill="#7c3aed"/>
+<rect x="832" y="99" width="30.0" height="16" rx="8" fill="#7c3aed"/>
+<text x="847.0" y="110.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >C05</text>
+<text x="832" y="132" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Last-Mile Delivery</text>
+<text x="832" y="146" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >&amp; Proof of Delivery</text>
+<rect x="986" y="91" width="156" height="88" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="984" y="88" width="156" height="88" rx="9" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.3"/>
+<rect x="985" y="97" width="4" height="70" rx="2" fill="#7c3aed"/>
+<rect x="996" y="99" width="30.0" height="16" rx="8" fill="#7c3aed"/>
+<text x="1011.0" y="110.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >C12</text>
+<text x="996" y="132" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Billing, Settlement</text>
+<text x="996" y="146" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >&amp; Revenue Assurance</text>
+<rect x="1150" y="91" width="156" height="88" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="1148" y="88" width="156" height="88" rx="9" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.3"/>
+<rect x="1149" y="97" width="4" height="70" rx="2" fill="#7c3aed"/>
+<rect x="1160" y="99" width="30.0" height="16" rx="8" fill="#7c3aed"/>
+<text x="1175.0" y="110.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >C17</text>
+<text x="1160" y="132" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Data, Analytics</text>
+<text x="1160" y="146" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >&amp; Forecasting</text>
+<rect x="1314" y="91" width="156" height="88" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="1312" y="88" width="156" height="88" rx="9" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.3"/>
+<rect x="1313" y="97" width="4" height="70" rx="2" fill="#7c3aed"/>
+<rect x="1324" y="99" width="30.0" height="16" rx="8" fill="#7c3aed"/>
+<text x="1339.0" y="110.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >C18</text>
+<text x="1324" y="132" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Integration &amp; API</text>
+<text x="1324" y="146" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Management</text>
+<rect x="1478" y="91" width="156" height="88" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="1476" y="88" width="156" height="88" rx="9" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.3"/>
+<rect x="1477" y="97" width="4" height="70" rx="2" fill="#7c3aed"/>
+<rect x="1488" y="99" width="30.0" height="16" rx="8" fill="#7c3aed"/>
+<text x="1503.0" y="110.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >C20</text>
+<text x="1488" y="132" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >AI Decision Support</text>
+<text x="1488" y="146" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="10.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >&amp; Automation</text>
+<rect x="178" y="231" width="280" height="56" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="176" y="228" width="280" height="56" rx="9" fill="#ecfeff" stroke="#a5f3fc" stroke-width="1.3"/>
+<rect x="177" y="237" width="4" height="38" rx="2" fill="#0891b2"/>
+<text x="188" y="250" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Cliente B2B</text>
+<text x="188" y="268.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Ordini, tracking, documenti, fatture</text>
+<rect x="472" y="231" width="280" height="56" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="470" y="228" width="280" height="56" rx="9" fill="#ecfeff" stroke="#a5f3fc" stroke-width="1.3"/>
+<rect x="471" y="237" width="4" height="38" rx="2" fill="#0891b2"/>
+<text x="482" y="250" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Driver ultimo miglio</text>
+<text x="482" y="268.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Consegne, POD, anomalie</text>
+<rect x="766" y="231" width="280" height="56" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="764" y="228" width="280" height="56" rx="9" fill="#ecfeff" stroke="#a5f3fc" stroke-width="1.3"/>
+<rect x="765" y="237" width="4" height="38" rx="2" fill="#0891b2"/>
+<text x="776" y="250" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Vettore partner</text>
+<text x="776" y="268.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Capacità, viaggi, documenti, settlement</text>
+<rect x="1060" y="231" width="280" height="56" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="1058" y="228" width="280" height="56" rx="9" fill="#ecfeff" stroke="#a5f3fc" stroke-width="1.3"/>
+<rect x="1059" y="237" width="4" height="38" rx="2" fill="#0891b2"/>
+<text x="1070" y="250" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Operations &amp; CS</text>
+<text x="1070" y="268.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Pianificazione, eccezioni, assistenza</text>
+<rect x="1354" y="231" width="280" height="56" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="1352" y="228" width="280" height="56" rx="9" fill="#ecfeff" stroke="#a5f3fc" stroke-width="1.3"/>
+<rect x="1353" y="237" width="4" height="38" rx="2" fill="#0891b2"/>
+<text x="1364" y="250" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Finance &amp; Controlling</text>
+<text x="1364" y="268.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Fatturazione, incassi, controlling</text>
+<rect x="178" y="301" width="352" height="58" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="176" y="298" width="352" height="58" rx="9" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.3"/>
+<rect x="177" y="307" width="4" height="40" rx="2" fill="#0d9488"/>
+<text x="188" y="320" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Order-to-Cash</text>
+<text x="188" y="338.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Ordini, quotazioni, conferme, variazioni</text>
+<rect x="546" y="301" width="352" height="58" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="544" y="298" width="352" height="58" rx="9" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.3"/>
+<rect x="545" y="307" width="4" height="40" rx="2" fill="#0d9488"/>
+<text x="556" y="320" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Plan-to-Deliver</text>
+<text x="556" y="338.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Dispatch, capacità, routing, linehaul</text>
+<rect x="914" y="301" width="352" height="58" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="912" y="298" width="352" height="58" rx="9" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.3"/>
+<rect x="913" y="307" width="4" height="40" rx="2" fill="#0d9488"/>
+<text x="924" y="320" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Delivery &amp; POD</text>
+<text x="924" y="338.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Consegna ultimo miglio, POD, resi</text>
+<rect x="1282" y="301" width="352" height="58" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="1280" y="298" width="352" height="58" rx="9" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.3"/>
+<rect x="1281" y="307" width="4" height="40" rx="2" fill="#0d9488"/>
+<text x="1292" y="320" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Billing &amp; Settlement</text>
+<text x="1292" y="338.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Fatturazione, SDI, settlement, riconciliazione</text>
+<rect x="178" y="415" width="352" height="54" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="176" y="412" width="352" height="54" rx="9" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+<rect x="177" y="421" width="4" height="36" rx="2" fill="#3b82f6"/>
+<text x="188" y="434" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Customer &amp; Partner Portal</text>
+<text x="188" y="452.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Next.js su AKS · self-service ordini, tracking, documenti</text>
+<rect x="546" y="415" width="352" height="54" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="544" y="412" width="352" height="54" rx="9" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+<rect x="545" y="421" width="4" height="36" rx="2" fill="#3b82f6"/>
+<text x="556" y="434" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Driver App</text>
+<text x="556" y="452.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >React Native offline-first · consegne, POD, anomalie</text>
+<rect x="914" y="415" width="352" height="54" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="912" y="412" width="352" height="54" rx="9" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+<rect x="913" y="421" width="4" height="36" rx="2" fill="#3b82f6"/>
+<text x="924" y="434" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Operations Console</text>
+<text x="924" y="452.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >React + BFF · dispatch assistito, eccezioni, customer service</text>
+<rect x="1282" y="415" width="352" height="54" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="1280" y="412" width="352" height="54" rx="9" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.3"/>
+<rect x="1281" y="421" width="4" height="36" rx="2" fill="#3b82f6"/>
+<text x="1292" y="434" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Managed EDI / B2B API</text>
+<text x="1292" y="452.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >AS2 · EDIFACT · API partner con mTLS</text>
+<rect x="178" y="494" width="352" height="59" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="176" y="491" width="352" height="59" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.3"/>
+<rect x="177" y="500" width="4" height="41" rx="2" fill="#2563eb"/>
+<rect x="486" y="502" width="30" height="16" rx="8" fill="#334155"/>
+<text x="501.0" y="513.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >T1</text>
+<text x="188" y="513" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >S1 · Customer &amp; Partner</text>
+<text x="188" y="531.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Anagrafica clienti/partner, onboarding, consensi, master data</text>
+<rect x="546" y="494" width="352" height="59" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="544" y="491" width="352" height="59" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.3"/>
+<rect x="545" y="500" width="4" height="41" rx="2" fill="#2563eb"/>
+<rect x="854" y="502" width="30" height="16" rx="8" fill="#b91c1c"/>
+<text x="869.0" y="513.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >T0</text>
+<text x="556" y="513" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >S2 · Order &amp; Returns</text>
+<text x="556" y="531.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Ordini, validazione, quotazioni, resi ed eccezioni</text>
+<rect x="914" y="494" width="352" height="59" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="912" y="491" width="352" height="59" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.3"/>
+<rect x="913" y="500" width="4" height="41" rx="2" fill="#2563eb"/>
+<rect x="1222" y="502" width="30" height="16" rx="8" fill="#334155"/>
+<text x="1237.0" y="513.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >T1</text>
+<text x="924" y="513" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >S3 · Pricing &amp; Quote</text>
+<text x="924" y="531.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Listini, regole di prezzo, quotazioni, margine</text>
+<rect x="1282" y="494" width="352" height="59" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="1280" y="491" width="352" height="59" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.3"/>
+<rect x="1281" y="500" width="4" height="41" rx="2" fill="#2563eb"/>
+<rect x="1590" y="502" width="30" height="16" rx="8" fill="#b91c1c"/>
+<text x="1605.0" y="513.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >T0</text>
+<text x="1292" y="513" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >S4 · Dispatch &amp; Routing</text>
+<text x="1292" y="531.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Piani di dispatch, routing SaaS, assegnazioni, what-if</text>
+<rect x="178" y="561" width="352" height="59" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="176" y="558" width="352" height="59" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.3"/>
+<rect x="177" y="567" width="4" height="41" rx="2" fill="#2563eb"/>
+<rect x="486" y="569" width="30" height="16" rx="8" fill="#334155"/>
+<text x="501.0" y="580.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >T1</text>
+<text x="188" y="580" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >S5 · Linehaul &amp; Fleet</text>
+<text x="188" y="598.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Viaggi, driver, veicoli, turni, capacità e telemetria</text>
+<rect x="546" y="561" width="352" height="59" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="544" y="558" width="352" height="59" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.3"/>
+<rect x="545" y="567" width="4" height="41" rx="2" fill="#2563eb"/>
+<rect x="854" y="569" width="30" height="16" rx="8" fill="#334155"/>
+<text x="869.0" y="580.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >T1</text>
+<text x="556" y="580" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >S6 · Last Mile &amp; POD</text>
+<text x="556" y="598.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Task di consegna, tentativi, POD ed evidenze</text>
+<rect x="914" y="561" width="352" height="59" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="912" y="558" width="352" height="59" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.3"/>
+<rect x="913" y="567" width="4" height="41" rx="2" fill="#2563eb"/>
+<rect x="1222" y="569" width="30" height="16" rx="8" fill="#334155"/>
+<text x="1237.0" y="580.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >T1</text>
+<text x="924" y="580" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >S7 · Visibility &amp; Events</text>
+<text x="924" y="598.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Event log spedizioni, ETA predittivo, cold-chain alert, webhook</text>
+<rect x="1282" y="561" width="352" height="59" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="1280" y="558" width="352" height="59" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.3"/>
+<rect x="1281" y="567" width="4" height="41" rx="2" fill="#2563eb"/>
+<rect x="1590" y="569" width="30" height="16" rx="8" fill="#334155"/>
+<text x="1605.0" y="580.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >T1</text>
+<text x="1292" y="580" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >S8 · Billing &amp; Settlement</text>
+<text x="1292" y="598.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Fatturazione, SDI, settlement, riconciliazione, revenue assurance</text>
+<rect x="178" y="647" width="352" height="86" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="176" y="644" width="352" height="86" rx="9" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.3"/>
+<rect x="177" y="653" width="4" height="68" rx="2" fill="#4f46e5"/>
+<text x="188" y="668.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >API &amp; Event Gateway</text>
+<text x="188" y="685.5" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Kong Gateway Enterprise su AKS · OAuth 2.1, rate limit, WAF</text>
+<text x="188" y="701.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Azure Event Hubs (Kafka API) · CloudEvents, schema registry, DLQ</text>
+<rect x="546" y="647" width="352" height="86" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="544" y="644" width="352" height="86" rx="9" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.3"/>
+<rect x="545" y="653" width="4" height="68" rx="2" fill="#4f46e5"/>
+<text x="556" y="668.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Lakehouse &amp; Data Products</text>
+<text x="556" y="685.5" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Databricks + Delta Lake + Unity Catalog</text>
+<text x="556" y="701.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Bronze/Silver/Gold · CDC Debezium · data contract e qualità</text>
+<rect x="914" y="647" width="352" height="86" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="912" y="644" width="352" height="86" rx="9" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.3"/>
+<rect x="913" y="653" width="4" height="68" rx="2" fill="#4f46e5"/>
+<text x="924" y="668.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >AI Gateway &amp; AI Services</text>
+<text x="924" y="685.5" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Kong AI Gateway + Azure OpenAI EU · routing e caching</text>
+<text x="924" y="701.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Token budget, DLP, eval suite, human oversight, kill switch</text>
+<rect x="1282" y="647" width="352" height="86" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="1280" y="644" width="352" height="86" rx="9" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.3"/>
+<rect x="1281" y="653" width="4" height="68" rx="2" fill="#4f46e5"/>
+<text x="1292" y="668.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >FinOps &amp; Observability</text>
+<text x="1292" y="685.5" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >FOCUS + Cost Management + Kubecost · showback → chargeback</text>
+<text x="1292" y="701.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >OpenTelemetry + ObservaCloud · SLO, error budget, anomalie</text>
+<rect x="178" y="799" width="352" height="132" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="176" y="796" width="352" height="132" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="177" y="805" width="4" height="114" rx="2" fill="#475569"/>
+<text x="188" y="821" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >AKS &amp; Event Backbone</text>
+<text x="188" y="843.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >AKS multi-zone · workload identity · GitOps</text>
+<text x="188" y="859.4" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Kong Enterprise HA · WAF / API runtime</text>
+<text x="188" y="875.8" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Azure Event Hubs (Kafka API)</text>
+<text x="188" y="892.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Schema registry · DLQ · replay · CDC</text>
+<rect x="546" y="799" width="352" height="132" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="544" y="796" width="352" height="132" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="545" y="805" width="4" height="114" rx="2" fill="#475569"/>
+<text x="556" y="821" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Databricks Lakehouse</text>
+<text x="556" y="843.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Databricks + Delta Lake su ADLS Gen2 (EU)</text>
+<text x="556" y="859.4" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Unity Catalog · ACL, lineage, mascheramento PII</text>
+<text x="556" y="875.8" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >dbt · Power BI · MLflow</text>
+<text x="556" y="892.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Cluster policy e budget per dominio</text>
+<rect x="914" y="799" width="352" height="132" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="912" y="796" width="352" height="132" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="913" y="805" width="4" height="114" rx="2" fill="#475569"/>
+<text x="924" y="821" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >AI Runtime &amp; Zero-Trust</text>
+<text x="924" y="843.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Azure OpenAI EU · modelli in allowlist</text>
+<text x="924" y="859.4" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Microsoft Entra ID / External ID · Key Vault</text>
+<text x="924" y="875.8" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >WAF · DLP · Defender · private endpoint / CMK</text>
+<text x="924" y="892.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Policy as code · audit e residenza UE</text>
+<rect x="1282" y="799" width="352" height="132" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="1280" y="796" width="352" height="132" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+<rect x="1281" y="805" width="4" height="114" rx="2" fill="#475569"/>
+<text x="1292" y="821" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.6" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >FinOps, Observability &amp; DR</text>
+<text x="1292" y="843.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Azure Cost Management / FOCUS · Kubecost</text>
+<text x="1292" y="859.4" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Token Ledger · budget, anomaly detection</text>
+<text x="1292" y="875.8" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >OpenTelemetry · ObservaCloud · SLO</text>
+<text x="1292" y="892.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Backup e DR test su Sweden Central</text>
+<rect x="178" y="1017" width="352" height="140" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="176" y="1014" width="352" height="140" rx="9" fill="#fffbeb" stroke="#fde68a" stroke-width="1.3"/>
+<rect x="177" y="1023" width="4" height="122" rx="2" fill="#d97706"/>
+<rect x="188" y="1025" width="40.0" height="16" rx="8" fill="#d97706"/>
+<text x="208.0" y="1036.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >WAVE 0</text>
+<text x="188" y="1059.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Fondamenta piattaforma</text>
+<text x="188" y="1079.5" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Q1 2027 · API/Event Gateway, identità, osservabilità,</text>
+<text x="188" y="1095.1" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >FinOps, AI Gateway · freeze nuovi moduli su A01</text>
+<text x="188" y="1110.7" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >4 quick win → €1,62M run-rate (payback 3,8 mesi)</text>
+<rect x="546" y="1017" width="352" height="140" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="544" y="1014" width="352" height="140" rx="9" fill="#fffbeb" stroke="#fde68a" stroke-width="1.3"/>
+<rect x="545" y="1023" width="4" height="122" rx="2" fill="#d97706"/>
+<rect x="556" y="1025" width="40.0" height="16" rx="8" fill="#d97706"/>
+<text x="576.0" y="1036.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >WAVE 1</text>
+<text x="556" y="1059.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Estrazione domini e canali</text>
+<text x="556" y="1079.5" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Apr–Dic 2027 · S1–S4, S6–S8; portali, Driver App,</text>
+<text x="556" y="1095.1" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >lakehouse; decommissioning A05, A12, A13, A19,</text>
+<text x="556" y="1110.7" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >A22, A23, A30 · exit run-rate €14,22M</text>
+<rect x="914" y="1017" width="352" height="140" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="912" y="1014" width="352" height="140" rx="9" fill="#fffbeb" stroke="#fde68a" stroke-width="1.3"/>
+<rect x="913" y="1023" width="4" height="122" rx="2" fill="#d97706"/>
+<rect x="924" y="1025" width="40.0" height="16" rx="8" fill="#d97706"/>
+<text x="944.0" y="1036.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >WAVE 2</text>
+<text x="924" y="1059.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Piattaforma completa</text>
+<text x="924" y="1079.5" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >2028 · S5 Linehaul &amp; Fleet, ERP S/4HANA, WMS API,</text>
+<text x="924" y="1095.1" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >cold-chain; migrazione moduli residui; DR test Tier 0;</text>
+<text x="924" y="1110.7" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >A01 spento Q4 2028 · run target €31,03M/anno</text>
+<rect x="1282" y="1017" width="352" height="140" rx="9" fill="#0f172a" opacity="0.07"/>
+<rect x="1280" y="1014" width="352" height="140" rx="9" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.3"/>
+<rect x="1281" y="1023" width="4" height="122" rx="2" fill="#059669"/>
+<rect x="1292" y="1025" width="85.0" height="16" rx="8" fill="#059669"/>
+<text x="1334.5" y="1036.2" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="1.0" >PLATEAU Q4 2028</text>
+<text x="1292" y="1059.0" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11.4" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1.0" >Target Architecture 2028</text>
+<text x="1292" y="1079.5" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Run €31,03M/anno · saving €19,82M/anno (−39%)</text>
+<text x="1292" y="1095.1" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Tier 0 ≥99,95% · time-to-data &lt;15 min</text>
+<text x="1292" y="1110.7" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="9.1" font-weight="400" fill="#475569" text-anchor="start" opacity="1.0" >Nessun modulo attivo su A01 · zero waiver scaduti</text>
+</svg>

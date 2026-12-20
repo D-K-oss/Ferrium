@@ -1,0 +1,47 @@
+sequenceDiagram
+  autonumber
+  actor C as Cliente / Canale
+  participant G as API Gateway Kong + Strangler Proxy
+  participant S as Nuovo servizio di dominio Sx
+  participant E as Event Hubs Kafka API + Outbox
+  participant M as FREIGHT-ONE legacy
+  participant D as Lakehouse CDC e Data Product
+  participant F as FinOps / OpenTelemetry
+
+  Note over C,F: WAVE 0 · Q1 2027 — fondamenta, guardrail e 4 quick win (€1,62M run-rate)
+  C->>G: POST /v1/orders (OAuth 2.1 / mTLS)
+  G->>G: auth, rate limit, schema e deprecation check
+  G->>S: route per capability C01
+  S->>S: validazione, idempotenza, regole di dominio
+  S->>E: order.created.v1 (transactional outbox)
+  E-->>D: stream evento verso bronze layer
+  D-->>F: usage, costo, SLO e freshness
+  Note over G,M: Freeze nuovi moduli su A01 · quick win A09, A15, A26, A29 chiusi entro il 31 marzo
+
+  rect rgb(239, 246, 255)
+  Note over C,M: WAVE 1 · Apr–Dic 2027 — estrazione domini revenue e canali
+  C->>G: POST /v1/orders (dominio già estratto, feature flag)
+  G->>S: canary 5% → 25% → 100% per segmento
+  S->>E: order.created.v1 + price.quoted.v1
+  E-->>D: CDC e data product (freshness < 15 min)
+  S->>S: parallel run e riconciliazione billing
+  E-->>M: sync facade solo per moduli non ancora estratti
+  M-->>S: risposta via ACL (nessun dual-write)
+  S-->>G: 201 Created + Location
+  G-->>C: 201 Created
+  Note over M: Decommissioning A05, A12, A13, A19, A22, A30 · exit run-rate €14,22M
+  end
+
+  rect rgb(255, 247, 237)
+  Note over C,M: WAVE 2 · 2028 — completamento core, ERP e spegnimento del monolite
+  C->>G: Traffico 100% su API native
+  G->>S: S5 Linehaul & Fleet · cold-chain su Event Hubs
+  S->>M: migrazione ultimi moduli · letture via facade
+  M-->>S: cutover con feature flag e rollback pronto
+  S->>E: domain events versionati (CloudEvents)
+  E-->>D: streaming CDC · lineage Unity Catalog
+  D-->>F: showback → chargeback e token ledger
+  Note over M: Q4 2028 — A01 spento, dati archiviati, chiavi e DNS rimossi · run target €31,03M
+  end
+
+  Note over G,F: Exit criteria: 100% traffico su nuovi servizi · Tier 0 ≥ 99,95% · zero waiver scaduti · 0 dual-write

@@ -1,0 +1,230 @@
+name: Architecture Review Request
+description: Richiedi una Architecture Review (nuovo servizio, modifica Tier 0/1, cambiamento cross-dominio, rinnovo/ritiro, waiver). La richiesta viene classificata per tier e SLA.
+title: "[Architecture Review] "
+labels:
+  - architecture-review
+  - triage
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Architecture Review Request
+
+        Usa questo modulo per richieste **Tier 1, 2 o 3** o per una richiesta di waiver.
+        Il processo, i tier e gli SLA (2 / 5 / 10 giorni) sono in [`docs/06-architecture-review-governance.md`](https://github.com/D-K-oss/Ferrium/blob/main/docs/06-architecture-review-governance.md).
+
+        **Prima di aprire la issue:** esegui `opa test policies -v` in locale, compila i campi obbligatori e **non inserire segreti, credenziali o dati personali reali**. Le richieste incomplete vengono respinte automaticamente.
+
+  - type: input
+    id: service-name
+    attributes:
+      label: Servizio, API o applicazione
+      description: Nome del servizio/API/applicazione e identificativo se esiste (es. S7, lastmile-pod-api, A01).
+      placeholder: "lastmile-pod-api (S6)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: request-type
+    attributes:
+      label: Tipo di richiesta
+      options:
+        - Nuovo servizio o API
+        - Modifica Tier 0/1
+        - Cambiamento cross-dominio
+        - Rinnovo o ritiro applicativo
+        - Richiesta di waiver
+        - Incidente o emergenza
+    validations:
+      required: true
+
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Dominio prevalente
+      options:
+        - Core Logistics
+        - Commercial & Customer
+        - Corporate Services
+        - Data & Technology
+        - Cross-dominio / Piattaforma
+    validations:
+      required: true
+
+  - type: input
+    id: owner-team
+    attributes:
+      label: Team owner (product team)
+      description: Team che possiede il servizio/API e risponde di SLO, sicurezza e costo.
+      placeholder: "last-mile-platform"
+    validations:
+      required: true
+
+  - type: input
+    id: business-sponsor
+    attributes:
+      label: Business sponsor
+      description: Responsabile di business che giustifica valore e priorità.
+      placeholder: "Head of Last Mile"
+    validations:
+      required: true
+
+  - type: input
+    id: capability-ids
+    attributes:
+      label: Capability abilitate
+      description: Uno o più ID C01–C20 dalla Business Capability Map.
+      placeholder: "C05, C06"
+    validations:
+      required: true
+
+  - type: input
+    id: app-ids
+    attributes:
+      label: Applicazioni / servizi coinvolti
+      description: ID applicativi A01–A30 e/o servizi target S1–S8.
+      placeholder: "A04, A06, S6"
+    validations:
+      required: false
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Sintesi del cambiamento
+      description: Cosa cambia, perché ora, quali alternative sono state considerate.
+      placeholder: "Esposizione di API POD per la Driver App con BFF e notifiche evento..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: requested-tier
+    attributes:
+      label: Tier richiesto
+      description: La pipeline ricalcola il tier; in caso di dubbio scegli il tier più alto.
+      options:
+        - Tier 0 — auto-approvazione (piano standard, nessuna eccezione)
+        - Tier 1 — Domain Architect (SLA 2 giorni)
+        - Tier 2 — review asincrona (SLA 5 giorni)
+        - Tier 3 — Architecture Review Board (SLA 10 giorni)
+        - Da classificare
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: triggers
+    attributes:
+      label: Trigger di classificazione
+      description: Seleziona tutti i criteri che si applicano.
+      options:
+        - label: Introduce o modifica uno standard (API, eventi, identità, dati, osservabilità, AI)
+        - label: Seleziona o elimina un fornitore/piattaforma con costo > €50k/anno o lock-in pluriennale
+        - label: Impatto su più domini o su un servizio Tier 0
+        - label: Modifica un guardrail o richiede una deroga (waiver)
+        - label: Introduce un uso di AI o cambia modello/provider
+        - label: Modifica la classificazione dei dati o tratta PII
+        - label: Nessuno dei precedenti (piano standard)
+
+  - type: input
+    id: adr-path
+    attributes:
+      label: ADR collegato
+      description: Obbligatorio per cambiamenti cross-dominio, nuovi standard, fornitori > €50k/anno e modifiche a guardrail. Path nel repository.
+      placeholder: "adr/0009-nuovo-standard.md"
+    validations:
+      required: false
+
+  - type: textarea
+    id: economics
+    attributes:
+      label: Economia (one-off, run annuale, budget code, unit economics)
+      description: Stima costi/benefici, costo per unità di business, budget code FinOps e owner del budget.
+      placeholder: |
+        One-off: €X
+        Run annuale: €Y
+        Budget code: OPEX-2027-...
+        Unit economics: €/transazione
+    validations:
+      required: true
+
+  - type: textarea
+    id: data-security
+    attributes:
+      label: Dati, sicurezza e conformità
+      description: Classificazione, PII, residenza UE, retention, cifratura, private endpoint, DLP, DPIA/FRIA se applicabile.
+      placeholder: "Classificazione confidential; PII tokenizzata; EU Italy North; retention 30 giorni; private endpoint; DPIA-2027-004"
+    validations:
+      required: true
+
+  - type: textarea
+    id: resilience
+    attributes:
+      label: Resilienza e operations
+      description: Tier, SLO, RTO/RPO, fallback, circuit breaker, timeout/retry, allerta, runbook, test DR.
+      placeholder: "Tier 1; SLO 99,9%; RTO 4h; RPO 15min; fallback manuale; runbook ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: api-events
+    attributes:
+      label: API, eventi e integrazioni
+      description: Contratti OpenAPI 3.1 / AsyncAPI 3.0 versionati, autenticazione OAuth 2.1/OIDC o mTLS, eventi pubblicati/consumati, nessun accesso diretto ai DB.
+      placeholder: "OpenAPI 3.1 v1; OIDC; eventi delivery.completed.v1; nessun accesso diretto a DB"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: ai-usage
+    attributes:
+      label: Uso di AI
+      options:
+        - Nessun uso di AI
+        - Uso di AI già approvato (use case registrato e budget)
+        - Nuovo use case AI — allegare intake
+        - Modifica a use case AI esistente
+    validations:
+      required: true
+
+  - type: input
+    id: ai-use-case-id
+    attributes:
+      label: AI use case ID / intake
+      description: Obbligatorio se la richiesta usa AI. Compila prima il template AI Use Case Intake.
+      placeholder: "UC-014-document-extraction"
+    validations:
+      required: false
+
+  - type: input
+    id: waiver-id
+    attributes:
+      label: Waiver richiesto
+      description: Se richiedi una deroga, indica guardrail, durata (max 90 giorni), compensazioni e owner; il waiver va registrato in governance/waiver-register.yaml.
+      placeholder: "W-2027-014 — guardrail RES-002 — scadenza 2027-09-30 (oppure 'nessuno')"
+    validations:
+      required: false
+
+  - type: textarea
+    id: rollout-rollback
+    attributes:
+      label: Rollout, feature flag e rollback
+      description: Come si rilascia in sicurezza (canary, parallel run, feature flag), come si torna indietro e chi decide.
+      placeholder: "Canary 5% → 25% → 100%; parallel run 2 settimane; rollback con feature flag"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Conferme obbligatorie
+      options:
+        - label: Ho eseguito i guardrail locali (`opa test policies -v`) e la richiesta non contiene segreti né PII reali
+          required: true
+        - label: La richiesta contiene owner, SLO, dati, sicurezza, FinOps e piano di rollback
+          required: true
+        - label: Se la richiesta è cross-dominio o modifica uno standard, esiste un ADR collegato
+          required: true
+        - label: Se uso AI, esiste un intake registrato con budget token, eval, human oversight e kill switch
+          required: true
+        - label: Sono consapevole che le condizioni approvate restano bloccanti finché non vengono verificate
+          required: true

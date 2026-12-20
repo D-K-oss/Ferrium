@@ -1,0 +1,34 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: ferrium-blueprint
+  namespace: ferrium-blueprint
+  labels:
+    app.kubernetes.io/name: ferrium-blueprint
+    app.kubernetes.io/component: portal
+    app.kubernetes.io/part-of: ferrium-blueprint
+spec:
+  runPolicy: Serial
+  source:
+    type: Git
+    git:
+      # Repository pubblico del blueprint. Per un fork, aggiornare uri/ref con
+      # `oc set build-config ferrium-blueprint --source-git=...` oppure via kustomize.
+      uri: https://github.com/D-K-oss/Ferrium.git
+      ref: main
+    contextDir: .
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Dockerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: ferrium-blueprint:latest
+  triggers:
+    # Nessun webhook automatico: la build si avvia con
+    # `oc start-build ferrium-blueprint --follow -n ferrium-blueprint`
+    # (oppure impostando un trigger GitHub/GitLab in base al proprio SCM).
+    - type: ConfigChange
+  successfulBuildsHistoryLimit: 5
+  failedBuildsHistoryLimit: 3

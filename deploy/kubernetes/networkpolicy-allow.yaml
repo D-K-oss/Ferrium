@@ -1,0 +1,37 @@
+# Allow mirato:
+# - ingresso solo dal controller ingress-nginx (namespace ingress-nginx) sulla porta 8080;
+# - uscita solo DNS verso kube-system (53/UDP e 53/TCP).
+# Adattare il namespaceSelector se l'ingress controller è installato altrove.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ferrium-blueprint-allow
+  namespace: ferrium-blueprint
+  labels:
+    app.kubernetes.io/name: ferrium-blueprint
+    app.kubernetes.io/part-of: ferrium-blueprint
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: ferrium-blueprint
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+      ports:
+        - protocol: TCP
+          port: 8080
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

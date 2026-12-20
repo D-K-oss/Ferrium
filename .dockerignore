@@ -1,0 +1,25 @@
+# Escludi dal contesto di build ciò che non serve al portale o che potrebbe finire nell'immagine.
+# NON escludere .github/: i documenti (docs/07, docs/06) linkano issue template e workflow,
+# e il portale statico li include come contenuto scaricabile.
+.git
+.gitignore
+.gitattributes
+dist
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
+*.pyd
+.venv
+venv
+env
+node_modules
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.idea
+.vscode
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

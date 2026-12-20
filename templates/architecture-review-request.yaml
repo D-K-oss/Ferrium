@@ -1,0 +1,119 @@
+# Architecture Review Request — Ferrium Logistics
+# Compilare e versionare nella PR. Lo schema è valutato dalla pipeline
+# (policies/architecture-guardrails.rego) e dal workflow Architecture Review.
+# CAMPI: sostituire i valori di esempio; non rimuovere le sezioni richieste.
+
+apiVersion: ferrium.example/v1
+kind: ArchitectureReviewRequest
+
+metadata:
+  request_id: AR-2027-014
+  title: "Last Mile & POD Service — nuovo servizio di dominio"
+  submitted_by: "mario.rossi@ferrium.example"
+  submitted_at: "2027-01-15"
+  pr_url: "https://github.com/D-K-oss/Ferrium/pull/0"
+
+workload:
+  name: "lastmile-svc"
+  kind: "service"                 # service | api | data_product | ai_use_case | platform | integration
+  description: "Gestisce task di consegna, tentativi di consegna e POD per l'ultimo miglio."
+  change_type: "new_service"      # new_service | change | cross_cutting | decommissioning | data_product | ai_use_case | platform
+  environment: "prod"             # dev | staging | prod
+  domain: "Last Mile"
+  capability_ids: ["C05"]
+  tier: 1
+  owner: "team-lastmile@ferrium.example"
+  tags:
+    cost_center: "CC-4200-LastMile"
+    capability_id: "C05"
+    product_team: "last-mile-platform"
+    service: "lastmile-svc"
+    environment: "prod"
+    owner: "team-lastmile@ferrium.example"
+    data_classification: "confidential"
+    budget_code: "OPEX-2027-Q2-LM"
+
+api:
+  exposed: true
+  contract: "openapi/lastmile-v1.yaml"
+  version: "v1"
+  auth: "oauth2.1"                # oauth2.1 | oidc | mtls | none (nessuno non è ammesso in prod)
+  owner: "team-lastmile@ferrium.example"
+  deprecation_policy: "Finestra minima 6 mesi; header Deprecation e Sunset; comunicazione nel developer portal."
+  tier: 1
+  direct_db_access: false         # deve essere false: nessun accesso diretto ai DB di altri domini
+  integration_style: "both"       # api | event | both | point_to_point
+  notes: "API sincrone per BFF Driver App; eventi delivery.* su Event Hubs."
+
+security:
+  secrets_in_code: false          # deve essere false; usare Key Vault / External Secrets / workload identity
+  encryption_at_rest: true
+  encryption_in_transit: true
+  private_endpoint: true
+  data_classification: "confidential"
+  region: "eu-italynorth"         # deve iniziare con "eu"
+  dlp: true
+
+data:
+  is_data_product: true
+  owner: "data-lastmile@ferrium.example"
+  freshness_minutes: 15
+  quality_checks:
+    - "not_null:delivery_id"
+    - "accepted_values:status"
+    - "freshness:<15m"
+  retention_days: 365
+  contains_pii: true
+  source_systems: ["S6", "S7"]
+
+resilience:
+  tier: 1
+  slo_availability: "99.9%"
+  rto_minutes: 240
+  rpo_minutes: 15
+  dr_tested: true
+  fallback: "Piano di dispatch precedente e coda di rielaborazione; la consegna prosegue con processo manuale."
+  circuit_breaker: true
+  timeout_ms: 2000
+  retries: "2 tentativi con jitter e budget; nessun retry su errori 4xx funzionali."
+
+ai:
+  used: false                     # mettere true solo se il workload chiama modelli via AI Gateway
+  use_case_id: ""
+  production: false
+  risk_tier: "R1"                 # R1 | R2 | R3 (R0/R4 vietati)
+  model_id: ""
+  model_version: ""
+  provider_allowlisted: true
+  token_budget_eur: 0
+  kill_switch: false
+  eval_suite: ""
+  human_oversight: false
+  dpia_ref: ""
+  fria_ref: ""
+  training_on_ferrium_data: false
+  eu_residency: true
+  contains_pii: false
+
+finops:
+  annual_run_cost_eur: 95000
+  one_off_cost_eur: 150000
+  delta_vs_current_eur: 45000
+  budget_approved_by: "CFO delegate — OPEX 2027"
+  chargeback_model: "chargeback"  # showback | chargeback (dipendente dalla fase FinOps)
+
+legacy:
+  new_module_on_a01: false        # deve essere false: freeze nuovi moduli su FREIGHT-ONE
+  replaces: ["A04"]
+  decommissioning_plan: "A04 DriverMate dismesso entro Q3 2027 dopo migrazione e riconciliazione."
+
+adr:
+  required: false
+  path: ""
+  related: ["ADR-0002", "ADR-0006"]
+
+conditions: []
+
+review:
+  requested_tier: null            # lasciare null per assegnazione automatica
+  sla_days: null

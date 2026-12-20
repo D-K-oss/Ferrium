@@ -1,0 +1,265 @@
+# Ferrium Logistics — FinOps Tagging & Allocation Policy
+# Fonte di riferimento per guardrail FIN-001/FIN-002 e docs/04-finops-ai-governance.md.
+# Le regole sono applicate da Azure Policy, dalla CI (policies/architecture-guardrails.rego),
+# da Kubecost/OpenCost e dall'AI Gateway. Le modifiche richiedono PR e approvazione FinOps Lead.
+apiVersion: ferrium.example/v1
+kind: FinOpsTaggingPolicy
+metadata:
+  name: ferrium-finops-tagging
+  version: "1.0.0"
+  owner: "FinOps Lead"
+  approvedBy: "Architecture Review Board"
+  effectiveDate: "2027-01-01"
+  reviewDate: "2027-12-15"
+  scope: "Tutte le risorse cloud, workload AKS, servizi di dominio, data product e use case AI"
+  sources:
+    - "docs/04-finops-ai-governance.md"
+    - "docs/03-target-architecture.md"
+    - "adr/0007-finops-showback-chargeback.md"
+    - "adr/0003-cloud-provider-eu-landing-zone.md"
+
+standard:
+  costSpecification: "FOCUS"
+  frequency: "mensile (chiusura giorno lavorativo 3, showback giorno 5)"
+  forecastCadence: "rolling 12 mesi, aggiornato mensilmente"
+  chargebackPhases:
+    - phase: showback
+      period: "Q1-Q2 2027"
+    - phase: chargeback-pilot
+      period: "Q3-Q4 2027"
+    - phase: chargeback-full
+      period: "2028+"
+
+requiredTags:
+  - key: cost_center
+    appliesTo: [all]
+    description: "Centro di costo di business che possiede la spesa"
+    validation:
+      pattern: "^CC-[0-9]{4,6}-[A-Za-z0-9-]+$"
+      example: "CC-4200-LastMile"
+      owner: "Finance"
+    enforcement: "block-create"
+    guardrail: "FIN-001"
+
+  - key: capability_id
+    appliesTo: [all]
+    description: "Capacità di business abilitata (C01-C20); obbligatoria anche sui pool condivisi tramite driver"
+    validation:
+      enum: ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10",
+             "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C19", "C20"]
+      example: "C05"
+      owner: "Capability Owner / Product Team"
+    enforcement: "block-create"
+    guardrail: "FIN-001"
+
+  - key: product_team
+    appliesTo: [all]
+    description: "Team proprietario del servizio o workload"
+    validation:
+      pattern: "^[a-z0-9][a-z0-9-]{2,39}$"
+      example: "last-mile-platform"
+      owner: "Platform Engineering"
+    enforcement: "block-create"
+    guardrail: "FIN-001"
+
+  - key: service
+    appliesTo: [all]
+    description: "Servizio o applicazione del catalogo; per risorse condivise usare il nome del servizio di piattaforma"
+    validation:
+      pattern: "^[a-z0-9][a-z0-9-]{2,39}$"
+      example: "lastmile-svc"
+      owner: "Service Owner"
+    enforcement: "block-create"
+    guardrail: "FIN-001"
+
+  - key: environment
+    appliesTo: [all]
+    description: "Ambiente di esecuzione"
+    validation:
+      enum: ["prod", "staging", "dev"]
+      example: "prod"
+      owner: "Platform Engineering"
+    enforcement: "block-create"
+    guardrail: "FIN-001"
+
+  - key: owner
+    appliesTo: [all]
+    description: "Alias o gruppo responsabile (deve essere valido in anagrafica)"
+    validation:
+      pattern: "^[A-Za-z0-9._%+-]+@ferrium\\.example$"
+      example: "team-lastmile@ferrium.example"
+      owner: "HR/Identity + Service Owner"
+    enforcement: "block-create"
+    guardrail: "FIN-001"
+
+  - key: data_classification
+    appliesTo: [all]
+    description: "Classificazione del dato prevalente"
+    validation:
+      enum: ["public", "internal", "confidential", "restricted"]
+      example: "confidential"
+      owner: "Data Owner"
+    enforcement: "block-create"
+    guardrail: "FIN-001"
+
+  - key: budget_code
+    appliesTo: [all]
+    description: "Budget approvato e non scaduto che finanzia la risorsa"
+    validation:
+      pattern: "^OPEX-[0-9]{4}(-[A-Z0-9]+)*$"
+      example: "OPEX-2027-Q2-LM"
+      owner: "Finance Business Partner"
+    enforcement: "block-create"
+    guardrail: "FIN-002"
+
+aiRequiredTags:
+  description: "Attributi aggiuntivi obbligatori per workload e richieste AI; validati dall'AI Gateway e dal Token Ledger"
+  tags:
+    - key: ai_use_case
+      example: "UC-014-document-extraction"
+      validation:
+        pattern: "^UC-[0-9]{3}-[a-z0-9-]+$"
+        registryStatus: "approved"
+      guardrail: "AI-001"
+    - key: model_id
+      example: "gpt-4.1-mini"
+      validation:
+        allowlist: true
+      guardrail: "AI-002"
+    - key: model_version
+      example: "2026-05"
+      validation:
+        pinned: true
+      guardrail: "AI-002"
+  enforcement: "AI Gateway rifiuta richieste senza use_case approvato, budget, modello in allowlist e versione pinnata"
+
+tagInheritance:
+  aks:
+    source: "Namespace label + workload labels; Azure Policy add-on applica i tag alle risorse sottostanti"
+    requiredLabels: ["cost_center", "capability_id", "product_team", "service", "environment", "owner", "data_classification", "budget_code"]
+  serverlessAndPaaS:
+    source: "IaC modules (Terraform/Bicep) con tag_for_each obbligatorio; Azure Policy deny su risorse senza tag"
+  aiGateway:
+    source: "JWT claims + configurazione use case nel registro AI; token ledger per richiesta"
+  dataPlatform:
+    source: "Cluster policy Databricks + Unity Catalog tags per catalogo/schema/tabella"
+
+allocation:
+  directSharePercent: 64
+  sharedPoolsSharePercent: 36
+  noMarkup: true
+  poolRatePublished: "trimestrale nel FinOps Data Store"
+  methods:
+    - costType: "direct"
+      sharePercent: 64
+      method: "Attribuzione diretta a cost_center, capability_id, service e ai_use_case (metri fatturati o token ledger)"
+    - costType: "shared"
+      pool: "api-event-platform"
+      sharePercent: 10
+      drivers:
+        - weightPercent: 50
+          metric: "chiamate API fatturabili"
+        - weightPercent: 25
+          metric: "eventi pubblicati/consumati"
+        - weightPercent: 25
+          metric: "servizi registrati nel catalogo"
+    - costType: "shared"
+      pool: "observability"
+      sharePercent: 8
+      drivers:
+        - weightPercent: 60
+          metric: "volume telemetria (GB)"
+        - weightPercent: 40
+          metric: "numero servizi e ambienti"
+    - costType: "shared"
+      pool: "data-platform"
+      sharePercent: 10
+      drivers:
+        - weightPercent: 70
+          metric: "consumo compute/storage per data product"
+        - weightPercent: 30
+          metric: "numero data product attivi"
+    - costType: "shared"
+      pool: "network-security"
+      sharePercent: 8
+      drivers:
+        - weightPercent: 70
+          metric: "data transfer e private endpoint"
+        - weightPercent: 30
+          metric: "criticita del servizio (tier)"
+  corporateUnallocated:
+    sharePercent: 0
+    note: "Solo postazioni e tool individuali fuori perimetro APM; budget centrale IT, allocazione per testate/cost center"
+
+budgetsAndAlerts:
+  monthly:
+    softAlertPercent: 80
+    hardCapPercent: 100
+    hardCapBehavior: "Blocco automatico delle nuove richieste non critiche; override solo safety-critical/Tier 0 con approvazione congiunta Product Owner + FinOps Lead, scadenza max 7 giorni"
+  anomalyDetection:
+    cloudSpend:
+      thresholdAbove7DayAveragePercent: 20
+      minimumDailyEur: 1500
+      notificationSlaMinutes: 60
+      recipients: ["FinOps Lead", "Service Owner"]
+    aiTokens:
+      thresholdAbove7DayAveragePercent: 25
+      minimumDailyEur: 200
+      notificationSlaMinutes: 60
+      recipients: ["FinOps Lead", "AI Product Owner"]
+  forecastVariance:
+    monthlyTargetPercent: 5
+    escalationThresholdPercent: 10
+    escalationConsecutiveMonths: 2
+
+waivers:
+  maxDurationDays: 90
+  renewalAllowed: false
+  approval: "FinOps Lead + Architecture Review Board delegate"
+  nonWaivableGuards: ["FIN-001 su risorse di produzione", "assenza di budget per nuovi servizi in produzione"]
+
+unitEconomics:
+  metrics:
+    - name: "costo_run_applicativo_per_spedizione"
+      target2027Eur: 0.56
+      target2028Eur: 0.46
+      owner: "CIO / FinOps"
+    - name: "costo_cloud_per_1000_spedizioni"
+      target2027Eur: 272
+      target2028Eur: 224
+      owner: "Cloud Platform"
+    - name: "costo_api_per_1000_chiamate"
+      target2027Eur: 0.08
+      target2028Eur: 0.06
+      owner: "Platform Engineering"
+    - name: "costo_ai_per_documento"
+      target2027Eur: 0.0032
+      target2028Eur: 0.0029
+      owner: "AI Product Owner"
+    - name: "costo_ai_per_ticket_assistito"
+      target2027Eur: 0.45
+      target2028Eur: 0.35
+      owner: "Customer Experience"
+  assumptions:
+    shipments2026M: 62
+    shipments2027M: 65
+    shipments2028M: 68
+
+enforcement:
+  azurePolicy: "Deny su creazione risorse senza gli 8 tag obbligatori; remediation automatica sui tag mancanti su risorse esistenti"
+  ci:
+    policy: "policies/architecture-guardrails.rego (FIN-001, FIN-002)"
+    command: "opa test policies -v"
+  aksAdmission:
+    policy: "OPA Gatekeeper / Kyverno richiede label e annotazioni FinOps su namespace e workload"
+  aiGateway:
+    policy: "policies/ai-guardrails.rego"
+    behavior: "HTTP 403 application/problem+json con guardrail_id"
+  quarantine:
+    untaggedResourceBehavior: "Risorsa marcata non conforme, notifica entro 24 ore, blocco deploy in produzione"
+    targetCoveragePercent:
+      2027: 95
+      2028: 98
+    targetUnallocatedPercent:
+      2027: 2
+      2028: 1

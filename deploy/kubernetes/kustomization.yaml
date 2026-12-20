@@ -1,0 +1,35 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Ferrium Blueprint — manifest per Kubernetes (vanilla, es. AKS con ingress-nginx).
+# Uso:
+#   kubectl apply -k deploy/kubernetes
+#   kubectl -n ferrium-blueprint port-forward svc/ferrium-blueprint 8080:80
+#   (oppure esporre via Ingress con TLS: blueprint.ferrium.example)
+#
+# Personalizzazione immagine:
+#   kustomize edit set image ghcr.io/d-k-oss/ferrium-blueprint=<registry>/ferrium-blueprint:<tag>
+#   oppure kubectl apply -k ... dopo aver aggiornato il campo images.newTag.
+
+namespace: ferrium-blueprint
+
+resources:
+  - namespace.yaml
+  - serviceaccount.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+  - hpa.yaml
+  - pdb.yaml
+  - networkpolicy-default-deny.yaml
+  - networkpolicy-allow.yaml
+
+images:
+  - name: ghcr.io/d-k-oss/ferrium-blueprint
+    newTag: "1.0.0"
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: ferrium-blueprint
+    includeSelectors: false
+    includeTemplates: false

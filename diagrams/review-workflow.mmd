@@ -1,0 +1,81 @@
+flowchart LR
+  subgraph REQ["1 · RICHIESTA"]
+    direction TB
+    R1["PR + architecture-review-request.yaml<br/>owner, dominio, capability, dati, costo, AI tier"]
+    R2["Triage ARO<br/>completezza e deduplica"]
+  end
+
+  subgraph AUTO["2 · CONTROLLI AUTOMATICI IN CI — < 5 minuti"]
+    direction TB
+    A1["Schema e campi obbligatori"]
+    A2["OPA: architecture-guardrails.rego<br/>API-001/002/003, DATA-001, SEC-001/002, RES-001/002, FIN-001/002, AI-001..005"]
+    A3["AI guardrail<br/>R0–R3, allowlist, DLP, budget"]
+    A4["API lint, OpenAPI, secret scan,<br/>SBOM, tag FinOps, delta costo"]
+  end
+
+  subgraph ROUTE["3 · ESITO DEI CONTROLLI"]
+    direction TB
+    BLOCK["Guarda un guardrail bloccante<br/>→ fix richiesto, nessuna review umana"]
+    AUTOAPPROVE["Conforme e rischio basso<br/>→ Tier 0 auto-approvazione"]
+    TIER["Necessita revisione<br/>→ tiering automatico"]
+  end
+
+  subgraph TIERS["4 · REVIEW UMANA E SLA"]
+    direction TB
+    T1["Tier 1 · Fast-track · 2 gg<br/>1–2 architecture reviewer"]
+    T2["Tier 2 · Domain Review · 5 gg<br/>Domain architect + Security + FinOps + Data/AI"]
+    T3["Tier 3 · Architecture Review Board · 10 gg<br/>CTO, CISO, Platform, Data/AI, FinOps"]
+    ESC["SLA superato<br/>→ escalation automatica e notifica"]
+  end
+
+  subgraph OUT["5 · DECISIONE E ATTI"]
+    direction TB
+    DEC["Decisione<br/>approva · approva con condizioni · respingi · deferred"]
+    ADR["ADR + Architecture Contract<br/>se cambio di standard o impatto multi-dominio"]
+    CAT["Catalogo, FinOps tagging,<br/>AI registry, SLO e osservabilità"]
+  end
+
+  subgraph GOV["6 · WAIVER E FEEDBACK"]
+    direction TB
+    W1["Waiver: max 90 giorni<br/>renewalAllowed: false<br/>tier superiore + nuovo waiver datato"]
+    W2["Scadenza automatica<br/>controllo rosso → blocco pipeline"]
+    M1["Metriche: lead time, % auto-approvate,<br/>SLA, waiver scaduti, varianza costo"]
+  end
+
+  R1 --> R2 --> A1 --> A2 --> A3 --> A4
+  A4 -->|"violazione bloccante"| BLOCK
+  A4 -->|"conforme, rischio basso"| AUTOAPPROVE
+  A4 -->|"serve giudizio"| TIER
+  TIER -->|"Tier 1"| T1
+  TIER -->|"Tier 2"| T2
+  TIER -->|"Tier 3 / R3 / > €100k / > €250k one-off"| T3
+  T1 --> DEC
+  T2 --> DEC
+  T3 --> DEC
+  T1 -.-> ESC
+  T2 -.-> ESC
+  T3 -.-> ESC
+  ESC -.-> DEC
+  DEC --> ADR --> CAT
+  DEC -->|"deroga temporanea"| W1
+  W1 --> W2
+  W2 -.->|"nuova richiesta richiesta"| R1
+  CAT --> M1
+  AUTOAPPROVE --> CAT
+  BLOCK -.->|"fix e nuovo commit"| R1
+  M1 -.->|"evidenze per la review successiva"| AUTO
+
+  classDef req fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  classDef auto fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef block fill:#fee2e2,stroke:#ef4444,color:#7f1d1d
+  classDef ok fill:#dcfce7,stroke:#22c55e,color:#14532d
+  classDef tier fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+  classDef dec fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a
+  classDef warn fill:#fef3c7,stroke:#f59e0b,color:#78350f
+  class R1,R2 req
+  class A1,A2,A3,A4 auto
+  class BLOCK block
+  class AUTOAPPROVE ok
+  class TIER,T1,T2,T3,ESC tier
+  class DEC,ADR,CAT dec
+  class W1,W2,M1 warn

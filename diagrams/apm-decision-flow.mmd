@@ -1,0 +1,74 @@
+flowchart TD
+  subgraph INPUT["1 · INPUT PER APPLICAZIONE — 30 app · 20 capability C01–C20"]
+    direction LR
+    I1["Business Value BV<br/>1–5"]
+    I2["Strategic Fit SF<br/>1–5"]
+    I3["Technical Risk TR<br/>1–5"]
+    I4["Run cost as-is<br/>€k/anno"]
+    I5["Data sensitivity · integrazioni<br/>lifecycle · ultimo major update"]
+  end
+
+  subgraph SCORE["2 · SCORING"]
+    direction LR
+    S1["Cost Pressure<br/>CP = MIN(5; run €k / 2.000)"]
+    S2["Value Index (informativo)<br/>VI = 0,60 × BV + 0,40 × SF"]
+    S3["Rationalization Priority 20–100<br/>20 × (0,40×BV + 0,20×SF + 0,25×TR + 0,15×CP)"]
+  end
+
+  subgraph RULES["3 · DECISION ROUTING — regole in ordine di precedenza"]
+    D1{"BV ≤ 2<br/>e SF ≤ 2?"}
+    D2{"SF ≤ 3<br/>e alternativa target<br/>nella stessa capacità?"}
+    D3{"BV ≥ 4<br/>e (TR ≥ 4 o EOL o<br/>gap maturità ≥ 2)?"}
+  end
+
+  subgraph ACTIONS["4 · AZIONE EFFETTO ECONOMICO"]
+    A1["RETIRE · 4 app<br/>run €3,10M → €0<br/>saving €3,10M · one-off €0,94M"]
+    A2["CONSOLIDATE · 7 app<br/>run €6,80M → €1,03M<br/>saving €5,77M · one-off €3,34M"]
+    A3["MODERNIZE · 11 app<br/>run €32,20M → €21,25M<br/>saving €10,95M · one-off €22,30M"]
+    A4["RETAIN · 8 app<br/>run €8,75M invariato<br/>saving €0"]
+  end
+
+  subgraph GATE["5 · Q1 2027 DECISION GATE → ESECUZIONE A WAVE"]
+    G1["22 decisioni di investimento approvate in Q1<br/>+ 8 Retain confermati · 0 deroghe silenziose"]
+    G2["Quick win Q1: A09 · A15 · A26 · A29<br/>run-rate €1,62M · one-off €0,51M · payback 3,8 mesi"]
+    G3["Wave 1 → Q4 2027: run-rate exit €14,22M<br/>Wave 2 → Q4 2028: run-rate €19,82M/anno"]
+  end
+
+  I1 --> S2
+  I2 --> S2
+  I1 --> S3
+  I2 --> S3
+  I3 --> S3
+  I4 --> S1 --> S3
+  I5 -.-> D1
+
+  S3 --> D1
+  D1 -->|"Sì"| A1
+  D1 -->|"No"| D2
+  D2 -->|"Sì"| A2
+  D2 -->|"No"| D3
+  D3 -->|"Sì"| A3
+  D3 -->|"No"| A4
+
+  A1 --> G1
+  A2 --> G1
+  A3 --> G1
+  A4 --> G1
+  G1 --> G2 --> G3
+
+  classDef input fill:#f8fafc,stroke:#cbd5e1,color:#0f172a
+  classDef score fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a
+  classDef decision fill:#fef3c7,stroke:#f59e0b,color:#78350f
+  classDef retire fill:#fee2e2,stroke:#ef4444,color:#7f1d1d
+  classDef consolidate fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+  classDef modernize fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
+  classDef retain fill:#dcfce7,stroke:#22c55e,color:#14532d
+  classDef gate fill:#f0fdfa,stroke:#14b8a6,color:#134e4a
+  class I1,I2,I3,I4,I5 input
+  class S1,S2,S3 score
+  class D1,D2,D3 decision
+  class A1 retire
+  class A2 consolidate
+  class A3 modernize
+  class A4 retain
+  class G1,G2,G3 gate

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ferrium-blueprint
+  labels:
+    app.kubernetes.io/name: ferrium-blueprint
+    app.kubernetes.io/part-of: ferrium-blueprint
+    openshift.io/display-name: Ferrium Blueprint Portal
+    openshift.io/description: Portale documentale statico del blueprint Ferrium (scenario illustrativo)
+    # Pod Security Admission / SCC: profilo restricted.
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted

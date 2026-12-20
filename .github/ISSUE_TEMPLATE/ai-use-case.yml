@@ -1,0 +1,186 @@
+name: AI Use Case Intake
+description: Registra un nuovo use case AI (o una modifica rilevante) prima di sviluppare, acquistare o integrare modelli. Alimenta il Registro AI, la classificazione R1–R3 e i guardrail AI Gateway.
+title: "[AI Use Case] "
+labels:
+  - ai-governance
+  - ai-intake
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## AI Use Case Intake
+
+        Da compilare **prima** di sviluppare o acquistare qualsiasi use case AI. Riferimenti:
+        [`docs/04-finops-ai-governance.md`](https://github.com/D-K-oss/Ferrium/blob/main/docs/04-finops-ai-governance.md),
+        [`templates/ai-use-case-intake.yaml`](https://github.com/D-K-oss/Ferrium/blob/main/templates/ai-use-case-intake.yaml) e
+        [`policies/ai-guardrails.rego`](https://github.com/D-K-oss/Ferrium/blob/main/policies/ai-guardrails.rego).
+
+        **Divieti assoluti:** usi vietati o rischio R0/R4, training del provider sui dati Ferrium, provider non in allowlist, chiamate dirette ai modelli senza AI Gateway. Non inserire segreti, chiavi API o dati personali reali nella issue.
+
+  - type: input
+    id: use-case-name
+    attributes:
+      label: Nome dello use case
+      description: Nome breve e riconoscibile del caso d'uso.
+      placeholder: "Estrazione automatica documenti di trasporto"
+    validations:
+      required: true
+
+  - type: input
+    id: business-sponsor
+    attributes:
+      label: Business sponsor
+      description: Responsabile di business che risponde del valore e dell'adozione.
+      placeholder: "Head of Operations"
+    validations:
+      required: true
+
+  - type: input
+    id: ai-product-owner
+    attributes:
+      label: AI Product Owner
+      description: Owner end-to-end del use case, dell'eval e del budget.
+      placeholder: "team-ai@ferrium.example"
+    validations:
+      required: true
+
+  - type: input
+    id: capability-service
+    attributes:
+      label: Capability e servizio
+      description: ID capability C01–C20 e servizio/piattaforma coinvolti.
+      placeholder: "C20, C01 — docs-ai"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem-benefit
+    attributes:
+      label: Problema, soluzione proposta e beneficio atteso
+      description: Descrivi il problema, come l'AI risolve il caso, gli utenti coinvolti e il beneficio misurabile (anche costo per unità).
+      placeholder: "Estrazione manuale di campi da documenti di trasporto; OCR + modello linguistico; revisione umana sulle anomalie; costo per documento da €0,0114 a €0,0032."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: risk-tier
+    attributes:
+      label: Classificazione del rischio Ferrium
+      description: R1 basso, R2 medio, R3 alto. R0/R4 sono vietati; in caso di dubbio scegli R3. La classificazione definitiva è validata da AI Governance e DPO.
+      options:
+        - R1 — basso impatto, uso interno, nessuna decisione automatizzata
+        - R2 — impatto medio, PII o contenuti destinati al cliente, revisione umana obbligatoria
+        - R3 — impatto alto, FRIA e AI Governance Committee obbligatori
+        - Da classificare con AI Governance
+    validations:
+      required: true
+
+  - type: dropdown
+    id: eu-ai-act-context
+    attributes:
+      label: Contesto EU AI Act (tentativo)
+      description: Compila con Legal/DPO. Gli usi vietati non sono ammessi in nessun caso.
+      options:
+        - minimal
+        - limited
+        - high_risk
+        - da valutare con Legal/DPO
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: data-categories
+    attributes:
+      label: Dati trattati
+      description: Seleziona tutte le categorie presenti.
+      options:
+        - label: Dati personali / PII (nome, indirizzo, firma, recapiti)
+        - label: Dati finanziari o di fatturazione
+        - label: Dati safety / cold-chain / salute
+        - label: Dati riservati di clienti o partner
+        - label: Solo dati sintetici o pubblici
+
+  - type: input
+    id: dpia-fria
+    attributes:
+      label: Riferimenti DPIA / FRIA
+      description: Numero di DPIA (obbligatoria se PII) e FRIA (obbligatoria per R3). Scrivere "da avviare" se non ancora disponibile.
+      placeholder: "DPIA-2027-004; FRIA: n/d"
+    validations:
+      required: true
+
+  - type: input
+    id: model-provider
+    attributes:
+      label: Modello, versione e provider
+      description: Modello in allowlist con versione pinnata e fallback EU secondario. Nessun modello generico non approvato.
+      placeholder: "gpt-4.1-mini (versione 2026-xx), Azure OpenAI EU Data Boundary; fallback: modello EU secondario in allowlist"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: data-guarantees
+    attributes:
+      label: Garanzie sui dati
+      options:
+        - label: I dati e i modelli risiedono in regioni UE e il provider non addestra modelli sui dati Ferrium
+          required: true
+        - label: Le fonti RAG sono approvate da Data Governance/DPO, con ACL e citazione delle fonti
+          required: true
+        - label: I log sono redatti, con retention definita (30 giorni o zero retention per R3) e nessuna PII non mascherata
+          required: true
+        - label: "L'output è trattato come input non fidato: validazione schema, nessuna esecuzione automatica di azioni finanziarie o legali"
+          required: true
+
+  - type: textarea
+    id: economics
+    attributes:
+      label: Budget token e unit economics
+      description: Budget annuo in euro, budget code, volume annuo atteso, costo per unità target e baseline, chargeback.
+      placeholder: "Budget token €45.000/anno; budget code OPEX-2027-AI-001; 1,2M documenti/anno; target €0,0032/documento (baseline €0,0114); chargeback sì"
+    validations:
+      required: true
+
+  - type: textarea
+    id: quality-eval
+    attributes:
+      label: Qualità, eval e monitoraggio
+      description: Golden set, soglie minime di qualità, frequenza eval, test di prompt injection, monitoraggio drift.
+      placeholder: "Golden set ≥ 500 documenti; accuracy ≥ 98% campi critici, F1 ≥ 0,97; eval pre-release e settimanale; drift PSI/K-S"
+    validations:
+      required: true
+
+  - type: textarea
+    id: human-oversight
+    attributes:
+      label: Human oversight e fallback
+      description: Chi rivede gli output, quando, come si attiva il fallback manuale e come viene comunicato agli utenti.
+      placeholder: "Operations specialist conferma i campi estratti; anomalie oltre soglia riviste manualmente; fallback inserimento manuale."
+    validations:
+      required: true
+
+  - type: textarea
+    id: controls
+    attributes:
+      label: Controlli tecnici e kill switch
+      description: Kill switch (livello use case/modello/provider), runbook collegato, DLP, rate limit, output massimo, prompt injection scan, tool calls.
+      placeholder: "Kill switch sì — runbook docs/runbooks/kill-switch-docsai.md; DLP input/output; 600 req/min; max 800 token output; nessun tool call."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Conferme obbligatorie
+      options:
+        - label: Il use case non rientra in usi vietati o ad alto rischio non approvati (R0/R4 esclusi)
+          required: true
+        - label: Esiste un budget token approvato e un owner del budget
+          required: true
+        - label: Sono configurati eval suite, human oversight e kill switch testato
+          required: true
+        - label: Il use case verrà registrato nell'AI registry e migrato/nuovo sull'AI Gateway centrale
+          required: true
+        - label: Eventuali estensioni o modifiche a modello, prompt o dati richiedono una nuova review
+          required: true

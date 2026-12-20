@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Ferrium Blueprint — manifest per OpenShift 4.x (SCC restricted-v2).
+# Uso:
+#   oc apply -k deploy/openshift
+#   oc start-build ferrium-blueprint --follow -n ferrium-blueprint
+#   oc get route ferrium-blueprint -n ferrium-blueprint   # URL HTTPS generato dal router
+#
+# Opzione B (immagine da registry esterno, senza build nel cluster):
+#   oc apply -k deploy/openshift
+#   oc set image deployment/ferrium-blueprint blueprint=registry.example.eu/ferrium-blueprint:1.0.0 -n ferrium-blueprint
+
+namespace: ferrium-blueprint
+
+resources:
+  - namespace.yaml
+  - serviceaccount.yaml
+  - imagestream.yaml
+  - buildconfig.yaml
+  - deployment.yaml
+  - service.yaml
+  - route.yaml
+  - pdb.yaml
+  - networkpolicy-default-deny.yaml
+  - networkpolicy-allow.yaml
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: ferrium-blueprint
+    includeSelectors: false
+    includeTemplates: false

@@ -1,0 +1,34 @@
+# Ferrium Blueprint — stack locale per il portale documentale statico.
+# Uso: docker compose up --build -d  →  http://localhost:8080 (health: /healthz)
+# Hardening coerente con i manifest Kubernetes/OpenShift: rootfs read-only, /tmp tmpfs,
+# nessuna capability, no privilege escalation, UID non privilegiato.
+
+name: ferrium-blueprint
+
+services:
+  portal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PORTAL_REVISION: "${PORTAL_REVISION:-local}"
+    image: ferrium-blueprint:local
+    container_name: ferrium-blueprint
+    user: "101:101"
+    ports:
+      - "8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    stop_grace_period: 10s

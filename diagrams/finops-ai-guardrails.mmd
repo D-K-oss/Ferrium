@@ -1,0 +1,72 @@
+flowchart LR
+  APP["Applicazioni e servizi di dominio<br/>Order · Pricing · Dispatch · Last Mile · Billing · Customer"] -->|"OAuth 2.1 / mTLS<br/>ai_use_case + budget_code"| GW["AI Gateway<br/>Kong AI Gateway su AKS"]
+
+  subgraph CHECK["Guardrail bloccanti — valutati a ogni richiesta"]
+    direction TB
+    C1{"AI-001<br/>use case registrato<br/>e classificato?"}
+    C2{"AI-002<br/>modello in allowlist<br/>e versione pinnata?"}
+    C3{"AI-003<br/>DLP e PII<br/>redatte?"}
+    C4{"AI-004<br/>budget e quota<br/>token disponibili?"}
+    C5{"Rischio R2/R3<br/>human-in-the-loop<br/>e eval superate?"}
+    C6{"RAG: fonti<br/>approvate e ACL<br/>rispettate?"}
+  end
+
+  GW --> C1
+  C1 -->|"Sì"| C2
+  C1 -->|"No / R0"| REJECT["Rifiuto automatico<br/>HTTP 403 + audit log"]
+  C2 -->|"Sì"| C3
+  C2 -->|"No"| REJECT
+  C3 -->|"Sì"| C4
+  C3 -->|"No · dato vietato"| REJECT
+  C4 -->|"Sì"| C5
+  C4 -->|"No · 80% soft / 100% hard"| THROTTLE["Throttle o blocco<br/>notifica FinOps + owner"]
+  C5 -->|"Sì"| C6
+  C5 -->|"No · R3 senza FRIA"| ESCALATE["Escalation<br/>AI Governance Committee"]
+  C6 -->|"Sì"| ROUTER["Model router<br/>70% small EU · 30% large EU"]
+
+  ROUTER --> CACHE["Prompt cache<br/>hit rate ≥ 50%"]
+  CACHE --> INFER["Inferenza<br/>Azure OpenAI EU · fallback EU"]
+  INFER --> OUT{"Output validation<br/>schema, max token,<br/>PII e qualità"}
+  OUT -->|"Valido"| HIL["Human-in-the-loop<br/>per R2/R3 · decisione finale umana"]
+  OUT -->|"Non valido · max 2 retry"| FALLBACK["Fallback modello EU<br/>o risposta degradata"]
+  HIL --> RES["Risposta al dominio<br/>+ citazione fonti"]
+  FALLBACK --> RES
+
+  subgraph FINOPS["FinOps e AI Token FinOps"]
+    direction TB
+    LEDGER["Token Ledger<br/>request_id, use_case, model,<br/>token, costo, guardrail_flags"]
+    RECON["Riconciliazione mensile<br/>provider ↔ ledger ↔ budget"]
+    SHOW["Showback → chargeback<br/>per cost center e use case"]
+    UNIT["Unit economics<br/>€/documento · €/ticket · qualità"]
+  end
+
+  GW -.->|"ogni richiesta"| LEDGER
+  INFER -.->|"usage e costo"| LEDGER
+  REJECT -.->|"guardrail_flags"| LEDGER
+  THROTTLE -.-> LEDGER
+  LEDGER --> RECON --> SHOW --> UNIT
+  UNIT -.->|"forecast, budget e ottimizzazioni"| GW
+
+  subgraph CONTROL["Controlli operativi"]
+    direction TB
+    KILL["Kill switch<br/>use case / modello / provider<br/>< 1 minuto"]
+    EVAL["Eval e drift<br/>golden set · red team"]
+    AUDIT["Audit log redatto<br/>retention 30 giorni<br/>+ SIEM"]
+  end
+
+  KILL -.->|"blocca"| GW
+  KILL -.->|"blocca"| INFER
+  EVAL -.->|"quality gate"| C5
+  GW -.-> AUDIT
+  REJECT -.-> AUDIT
+
+  classDef guard fill:#fef3c7,stroke:#f59e0b,color:#78350f
+  classDef block fill:#fee2e2,stroke:#ef4444,color:#7f1d1d
+  classDef ok fill:#dcfce7,stroke:#22c55e,color:#14532d
+  classDef fin fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+  classDef ctrl fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  class C1,C2,C3,C4,C5,C6,OUT guard
+  class REJECT,THROTTLE,ESCALATE block
+  class ROUTER,CACHE,INFER,HIL,FALLBACK,RES ok
+  class LEDGER,RECON,SHOW,UNIT fin
+  class KILL,EVAL,AUDIT ctrl
