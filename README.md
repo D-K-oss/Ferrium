@@ -1,5 +1,7 @@
 # Ferrium — Strategic Modernization & AI Governance Blueprint
 
+<img width="400" height="400" alt="Gemini_Generated_Image_4036fcdff6e9e295" src="https://github.com/user-attachments/assets/d031fa20-1190-4b32-8546-4ba28ac013a1" />
+
 **Da monolite legacy a piattaforma composable API-first, con FinOps e AI Governance dal Day 1.**
 
 > **Scenario fittizio.** Ferrium Logistics S.p.A. è un operatore logistico europeo con sede a Milano: €980M di ricavi, 2.400 dipendenti, 14 hub di distribuzione, 320 driver della flotta di ultimo miglio, 62 milioni di spedizioni/anno e un'infrastruttura IT ancora centrata sul monolite `FREIGHT-ONE`. Tutti i dati economici e operativi in questo repository sono stime illustrative costruite per un business case decisionale, non dati reali.
