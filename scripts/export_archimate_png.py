@@ -9,6 +9,7 @@ Pillow; no browser or Mermaid CLI is needed.
 Usage:
     python scripts/export_archimate_png.py
     python scripts/export_archimate_png.py --scale 2 --output diagrams/archimate-model.png
+    python scripts/export_archimate_png.py --check   # verifica pixel del PNG committato
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ import argparse
 import importlib.util
 import math
 import os
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -40,22 +42,24 @@ G = _load_generator()
 # Font discovery ---------------------------------------------------------------
 _FONT_CANDIDATES = {
     False: [
-        "segoeui.ttf",
         "DejaVuSans.ttf",
+        "segoeui.ttf",
         "LiberationSans-Regular.ttf",
         "Arial.ttf",
         "Helvetica.ttf",
     ],
     True: [
-        "segoeuib.ttf",
         "DejaVuSans-Bold.ttf",
+        "segoeuib.ttf",
         "LiberationSans-Bold.ttf",
         "Arial Bold.ttf",
         "Arialbd.ttf",
     ],
 }
 
-_FONT_DIRS = []
+# Font bundled with the repository: rendering must be identical on Windows, Linux and CI.
+_BUNDLED_FONT_DIR = Path(__file__).resolve().parent / "fonts"
+_FONT_DIRS = [_BUNDLED_FONT_DIR]
 if os.environ.get("FERRIUM_FONT_DIR"):
     _FONT_DIRS.append(Path(os.environ["FERRIUM_FONT_DIR"]))
 if os.environ.get("WINDIR"):
@@ -99,7 +103,8 @@ def font(size: float, bold: bool = False, scale: float = 2.0):
     if key not in _FONT_CACHE:
         path = _FONT_PATHS[bold]
         if path:
-            _FONT_CACHE[key] = ImageFont.truetype(path, key[0])
+            # BASIC layout avoids platform-dependent shaping (Raqm/HarfBuzz) differences.
+            _FONT_CACHE[key] = ImageFont.truetype(path, key[0], layout_engine=ImageFont.Layout.BASIC)
         else:  # pragma: no cover - minimal fallback
             _FONT_CACHE[key] = ImageFont.load_default()
     return _FONT_CACHE[key]
@@ -317,6 +322,41 @@ def render_png(scale: float = 2.0) -> Image.Image:
     return cv.image.convert("RGB")
 
 
+def check_png(image: Image.Image, target: Path) -> int:
+    """Compare the regenerated image with the committed PNG (pixel-exact)."""
+    if not target.is_file():
+        print(f"ERRORE: PNG mancante: {target}", file=sys.stderr)
+        return 1
+    with Image.open(target) as existing:
+        existing_rgb = existing.convert("RGB")
+    if existing_rgb.size != image.size:
+        print(
+            f"ERRORE: dimensioni {existing_rgb.width}×{existing_rgb.height} diverse da quelle attese "
+            f"{image.width}×{image.height} ({target})",
+            file=sys.stderr,
+        )
+        return 1
+    if existing_rgb.tobytes() == image.tobytes():
+        print(f"OK: {target} coerente con il modello ({image.width}×{image.height}, pixel identici)")
+        return 0
+    from PIL import ImageChops
+
+    diff = ImageChops.difference(existing_rgb, image)
+    r, g, b = diff.split()
+    maxdiff = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    hist = maxdiff.histogram()
+    total = image.width * image.height
+    differing = sum(hist[1:])
+    severe = sum(hist[33:])
+    print(
+        f"ERRORE: {target} non coerente con il modello: {differing}/{total} pixel diversi "
+        f"({differing / total:.4%}), {severe} con differenza >32, bbox {maxdiff.getbbox()}",
+        file=sys.stderr,
+    )
+    print("Rigenera con: python scripts/export_archimate_png.py", file=sys.stderr)
+    return 1
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT,
@@ -325,6 +365,8 @@ def main() -> int:
                         help="Pixel scale factor (default: 2 → 3360×2520)")
     parser.add_argument("--width", type=int, default=None,
                         help="Optional max output width in pixels (overrides --scale)")
+    parser.add_argument("--check", action="store_true",
+                        help="Non scrive il PNG: verifica che quello esistente coincida pixel per pixel")
     args = parser.parse_args()
 
     scale = args.scale
@@ -336,6 +378,8 @@ def main() -> int:
         parser.error("--scale must be positive")
 
     image = render_png(scale=scale)
+    if args.check:
+        return check_png(image, args.output)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     image.save(args.output, format="PNG", optimize=True)
     kb = args.output.stat().st_size / 1024

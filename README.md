@@ -1,6 +1,6 @@
 # Ferrium — Strategic Modernization & AI Governance Blueprint
 
-<img width="400" height="400" alt="Gemini_Generated_Image_4036fcdff6e9e295" src="https://github.com/user-attachments/assets/d031fa20-1190-4b32-8546-4ba28ac013a1" />
+<img src="Logo.jpeg" width="400" height="400" alt="Logo Ferrium Logistics S.p.A." />
 
 **Da monolite legacy a piattaforma composable API-first, con FinOps e AI Governance dal Day 1.**
 
@@ -55,6 +55,7 @@
 ```text
 .
 ├── README.md                              # Executive summary, ROI, avvio rapido
+├── Logo.jpeg                              # Logo Ferrium (README e portale)
 ├── LICENSE · Makefile                     # Licenza MIT e comandi rapidi (validate, build-site, docker-*)
 ├── docs/
 │   ├── 01-business-capability-map.md      # 20 capacità, value stream, mapping applicazioni
@@ -84,7 +85,7 @@
 ├── deploy/
 │   ├── kubernetes/                        # Kustomize per Kubernetes
 │   └── openshift/                         # Route, BuildConfig/ImageStream, manifest hardened
-├── site/                                  # Tema e asset del portale statico
+├── site/                                  # Tema, logo derivati e asset del portale statico
 ├── nginx/                                 # Configurazione Nginx hardened (porta 8080, header, CSP)
 ├── scripts/                               # Build portale, validazione, export diagrammi, smoke test
 ├── Dockerfile · compose.yaml              # Hosting container pronto all'uso
@@ -171,7 +172,7 @@ bash scripts/smoke_container.sh http://127.0.0.1:18080  # smoke test di un conta
 # in alternativa: make validate, make build-site, make docker-build, make compose-up
 ```
 
-La CI GitHub Actions (`.github/workflows/ci.yml`) esegue test OPA, verifica di rigenerazione di modello ArchiMate/SVG/PNG, build del portale in modalità strict, validazione del repository, render Kustomize per Kubernetes e OpenShift, build dell'immagine hardened e smoke test HTTP con verifica degli header di sicurezza. Il file [`LICENSE`](LICENSE) è MIT.
+La CI GitHub Actions (`.github/workflows/ci.yml`) esegue test OPA, verifica di rigenerazione di modello ArchiMate/SVG e di coerenza pixel del PNG esportato, build del portale in modalità strict, validazione del repository, render Kustomize per Kubernetes e OpenShift, build dell'immagine hardened e smoke test HTTP con verifica degli header di sicurezza. Il file [`LICENSE`](LICENSE) è MIT.
 
 ---
 

@@ -77,6 +77,9 @@ if fetch / 200 "home"; then
   assert_body_contains "Strategic Modernization" "home: titolo blueprint"
   assert_body_contains "20 capacità" "home: sintesi capacità"
   assert_body_contains "rel=\"stylesheet\" href=\"assets/styles.css\"" "home: CSS locale (nessuna risorsa esterna)"
+  assert_body_contains "assets/logo-mark.png" "home: logo Ferrium nell'header"
+  assert_body_contains "class=\"hero-logo\" src=\"Logo.jpeg\"" "home: logo Ferrium nella hero"
+  assert_body_contains "assets/favicon.png" "home: favicon locale"
   assert_body_contains "assets/vendor/mermaid.min.js" "home: Mermaid locale"
   # Nessuno script inline o risorsa esterna caricata dalla home (CSP-friendly).
   # I link ipertestuali al repository GitHub sono consentiti: non sono subresource.
@@ -128,6 +131,31 @@ fi
 
 if fetch /assets/vendor/mermaid.LICENSE.txt 200 "mermaid-license"; then
   assert_body_contains "MIT License" "licenza Mermaid inclusa"
+fi
+
+if fetch /Logo.jpeg 200 "logo"; then
+  assert_header_contains "Content-Type" "image/jpeg"
+  size="$(wc -c < "$BODY" | tr -d ' ')"
+  if [ "${size}" -gt 50000 ]; then
+    pass "logo Ferrium servito (${size} byte)"
+  else
+    fail "logo Ferrium troppo piccolo (${size} byte)"
+  fi
+fi
+
+if fetch /assets/logo-mark.png 200 "logo-mark"; then
+  assert_header_contains "Content-Type" "image/png"
+  size="$(wc -c < "$BODY" | tr -d ' ')"
+  if [ "${size}" -gt 1000 ]; then
+    pass "logo mark del portale servito (${size} byte)"
+  else
+    fail "logo mark del portale troppo piccolo (${size} byte)"
+  fi
+fi
+
+if fetch /assets/favicon.png 200 "favicon"; then
+  assert_header_contains "Content-Type" "image/png"
+  pass "favicon locale servita"
 fi
 
 # 4. Documenti, diagrammi, dataset e ricerca

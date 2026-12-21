@@ -108,7 +108,7 @@ ADR_HEADINGS = [
 ]
 
 REQUIRED_FILES = [
-    "README.md", "LICENSE", "Makefile", "Dockerfile", "compose.yaml",
+    "README.md", "Logo.jpeg", "LICENSE", "Makefile", "Dockerfile", "compose.yaml",
     ".dockerignore", ".gitignore",
     "docs/01-business-capability-map.md",
     "docs/02-apm-model.md",
@@ -147,9 +147,14 @@ REQUIRED_FILES = [
     "scripts/generate_archimate.py",
     "scripts/validate_repo.py",
     "scripts/smoke_container.sh",
+    "scripts/fonts/DejaVuSans.ttf",
+    "scripts/fonts/DejaVuSans-Bold.ttf",
+    "scripts/fonts/LICENSE-DejaVu.txt",
     "nginx/default.conf",
     "site/assets/styles.css",
     "site/assets/app.js",
+    "site/assets/logo-mark.png",
+    "site/assets/favicon.png",
     "site/assets/vendor/mermaid.min.js",
     "site/assets/vendor/mermaid.LICENSE.txt",
     "deploy/kubernetes/kustomization.yaml",
@@ -741,8 +746,8 @@ def check_yaml(report: Report) -> None:
     validate_text = _workflow_steps(jobs.get("validate") or {})
     for token in [
         "open-policy-agent/setup-opa", "opa test policies", "validate_repo.py --require-opa",
-        "build_site.py --output dist --strict", "generate_archimate.py", "export_archimate_png.py",
-        "git diff --exit-code", "actions/upload-artifact", "markdown==3.10.1",
+        "build_site.py --output dist --strict", "generate_archimate.py", "export_archimate_png.py --check",
+        "Pillow==12.3.0", "git diff --exit-code", "actions/upload-artifact", "markdown==3.10.1",
     ]:
         report.ok(token in validate_text, f"ci.yml job validate: passaggio mancante '{token}'")
     manifests_text = _workflow_steps(jobs.get("manifests") or {})
@@ -1300,6 +1305,36 @@ def check_hosting(report: Report, run_kustomize: bool = True) -> None:
     report.ok(b"mermaid" in mermaid_bytes[:20000].lower(), "mermaid.min.js: intestazione libreria non riconosciuta")
     report.ok("MIT License" in read_text("site/assets/vendor/mermaid.LICENSE.txt"),
               "site/assets/vendor/mermaid.LICENSE.txt: licenza MIT mancante")
+
+    # --- Logo e branding (asset locali, nessuna dipendenza esterna)
+    readme_text = read_text("README.md")
+    report.ok('src="Logo.jpeg"' in readme_text, "README.md: logo locale Logo.jpeg non referenziato")
+    report.ok("user-attachments" not in readme_text and "gemini_generated" not in readme_text.lower(),
+              "README.md: il logo non deve dipendere da URL esterni/user-attachments")
+    logo_bytes = (ROOT / "Logo.jpeg").read_bytes()
+    report.ok(logo_bytes[:3] == b"\xff\xd8\xff" and len(logo_bytes) > 50_000,
+              "Logo.jpeg: JPEG non valido o troppo piccolo")
+    for rel, expected_dim in (("site/assets/logo-mark.png", (192, 192)), ("site/assets/favicon.png", (64, 64))):
+        raw = (ROOT / rel).read_bytes()
+        dims = None
+        if raw[:8] == b"\x89PNG\r\n\x1a\n" and len(raw) >= 24 and raw[12:16] == b"IHDR":
+            dims = struct.unpack(">II", raw[16:24])
+        report.ok(dims == expected_dim, f"{rel}: PNG assente o dimensioni {dims} (attese {expected_dim[0]}x{expected_dim[1]})")
+        report.ok(len(raw) > 1_000, f"{rel}: file troppo piccolo ({len(raw)} byte)")
+    build_text = read_text("scripts/build_site.py")
+    for token in ["assets/logo-mark.png", "assets/favicon.png", 'class="hero-logo"', "Logo.jpeg", "HOME_LOGO_RE"]:
+        report.ok(token in build_text, f"build_site.py: integrazione logo mancante ('{token}')")
+    report.ok(".hero-logo" in css and ".brand-mark" in css, "site/assets/styles.css: stili logo mancanti")
+    export_text = read_text("scripts/export_archimate_png.py")
+    for token in [
+        '_BUNDLED_FONT_DIR = Path(__file__).resolve().parent / "fonts"', "DejaVuSans.ttf",
+        "ImageFont.Layout.BASIC", "--check", "def check_png",
+    ]:
+        report.ok(token in export_text, f"export_archimate_png.py: font/check PNG mancante ('{token}')")
+    for rel in ("scripts/fonts/DejaVuSans.ttf", "scripts/fonts/DejaVuSans-Bold.ttf"):
+        raw = (ROOT / rel).read_bytes()
+        report.ok(raw[:4] in (b"\x00\x01\x00\x00", b"true", b"OTTO") and len(raw) > 500_000,
+                  f"{rel}: font TTF non valido")
 
     # --- Kubernetes
     k8s = _load_manifest_dir(report, "deploy/kubernetes", K8S_FILES)

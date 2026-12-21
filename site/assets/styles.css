@@ -108,17 +108,15 @@ a:hover {
 
 .brand-mark {
   flex: none;
-  display: grid;
-  place-items: center;
+  display: block;
   width: 36px;
   height: 36px;
+  padding: 2px;
+  border: 1px solid var(--line);
   border-radius: 11px;
-  background: linear-gradient(135deg, #1d4ed8 0%, #0e7490 100%);
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
-  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+  background: #fff;
+  object-fit: contain;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.16);
 }
 
 .brand-text {
@@ -368,6 +366,29 @@ kbd {
   max-width: 1320px;
   margin: 0 auto;
   padding: 46px 36px 42px;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0 0 16px;
+}
+
+.hero-logo {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  padding: 6px;
+  border-radius: 18px;
+  background: #fff;
+  object-fit: contain;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.32);
+}
+
+.hero-brand .hero-eyebrow {
+  margin: 0;
 }
 
 .hero-eyebrow {

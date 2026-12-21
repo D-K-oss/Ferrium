@@ -41,6 +41,7 @@ REPO_URL = "https://github.com/D-K-oss/Ferrium"
 EXCLUDED_DIRS = {
     ".git", ".github-cache", "dist", "site", "node_modules", "__pycache__",
     ".pytest_cache", ".venv", "venv", ".idea", ".vscode", ".tools", ".mypy_cache",
+    "fonts",
 }
 EXCLUDED_SUFFIXES = {".pyc", ".pyo"}
 EXCLUDED_FILES = {".DS_Store", "Thumbs.db"}
@@ -435,6 +436,8 @@ TOC_HEADING_RE = re.compile(r'<h([23]) id="([^"]+)">(.*?)</h\1>', re.S)
 TOC_STRIP_RE = re.compile(r'<a[^>]*class="headerlink"[^>]*>.*?</a>', re.S)
 
 SKIP_SCHEMES = ("http://", "https://", "mailto:", "tel:", "data:", "javascript:", "//")
+# Il logo è mostrato nella hero del portale: evita il duplicato nel corpo Markdown della home.
+HOME_LOGO_RE = re.compile(r'^\s*<img\b[^>]*\bsrc="(?:\./)?Logo\.jpeg"[^>]*>\s*(?:\n+|$)', re.I | re.M)
 
 
 def wrap_tables(rendered: str) -> str:
@@ -515,7 +518,10 @@ def render_markdown_page(page: Page, ctx: SiteContext) -> None:
         extension_configs={"toc": {"toc_depth": "2-3", "anchorlink": False, "permalink": False}},
         output_format="html5",
     )
-    rendered = md.convert(page.markdown_text)
+    source_md = page.markdown_text
+    if page.is_home:
+        source_md = HOME_LOGO_RE.sub("", source_md, count=1)
+    rendered = md.convert(source_md)
     rendered = replace_mermaid_blocks(rendered)
     rendered = wrap_tables(rendered)
     rendered = rewrite_links(rendered, page, ctx)
@@ -721,7 +727,10 @@ def render_hero(ctx: SiteContext) -> str:
     stat_html = "".join(f"<li><strong>{esc(v)}</strong><span>{esc(l)}</span></li>" for v, l in stats)
     return f"""<section class="hero" aria-label="Sintesi del blueprint">
   <div class="hero-inner">
-    <p class="hero-eyebrow">Scenario illustrativo · Ferrium Logistics S.p.A.</p>
+    <div class="hero-brand">
+      <img class="hero-logo" src="{esc(prefix + "Logo.jpeg")}" width="84" height="84" alt="Logo Ferrium Logistics S.p.A.">
+      <p class="hero-eyebrow">Scenario illustrativo · Ferrium Logistics S.p.A.</p>
+    </div>
     <h1>Strategic Modernization &amp; AI Governance Blueprint</h1>
     <p class="hero-lead">Da FREIGHT-ONE a una piattaforma logistica composable, API-first e governata: 20 capacità,
     30 applicazioni razionalizzate, 8 decisioni architetturali, FinOps e AI governance dal Day 1.</p>
@@ -827,6 +836,8 @@ def render_shell(page: Page, ctx: SiteContext) -> str:
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="{esc(prefix)}assets/styles.css">
+  <link rel="icon" type="image/png" sizes="64x64" href="{esc(prefix)}assets/favicon.png">
+  <link rel="apple-touch-icon" href="{esc(prefix)}assets/logo-mark.png">
   <script src="{esc(prefix)}assets/vendor/mermaid.min.js" defer></script>
   <script src="{esc(prefix)}assets/app.js" defer></script>
 </head>
@@ -835,7 +846,7 @@ def render_shell(page: Page, ctx: SiteContext) -> str:
   <header class="topbar">
     <button type="button" class="menu-btn" aria-label="Apri o chiudi la navigazione" aria-controls="sidebar" aria-expanded="false">{MENU_ICON}</button>
     <a class="brand" href="{esc(prefix)}index.html" aria-label="{esc(SITE_NAME)} — home">
-      <span class="brand-mark" aria-hidden="true">FB</span>
+      <img class="brand-mark" src="{esc(prefix)}assets/logo-mark.png" width="36" height="36" alt="">
       <span class="brand-text"><strong>{esc(SITE_NAME)}</strong><small>{esc(SITE_TAGLINE)} · Ferrium Logistics S.p.A.</small></span>
     </a>
     <span class="topbar-spacer"></span>

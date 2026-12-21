@@ -17,7 +17,7 @@ help: ## Mostra questo aiuto
 	@$(PYTHON) -c "import re, pathlib; text=pathlib.Path('Makefile').read_text(encoding='utf-8'); [print(f'  {m.group(1):<18} {m.group(2)}') for m in re.finditer(r'^([a-zA-Z0-9_-]+):[^\n]*?## (.+)$$', text, re.M)]"
 
 install: ## Installa le dipendenze Python minime (markdown, PyYAML, Pillow)
-	$(PYTHON) -m pip install "markdown==3.10.1" "PyYAML>=6.0,<7" "Pillow>=10,<13"
+	$(PYTHON) -m pip install "markdown==3.10.1" "PyYAML>=6.0,<7" "Pillow==12.3.0"
 
 validate: ## Valida struttura, link, CSV, XML ArchiMate, YAML, deploy e registro waiver (+ OPA se presente)
 	$(PYTHON) scripts/validate_repo.py
